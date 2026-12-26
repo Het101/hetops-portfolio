@@ -29,7 +29,7 @@ def photograph(page):
             if shot.exists() and shot.read_bytes()[-8:-4] == b"IEND": break
         subprocess.run(["taskkill", "/F", "/T", "/PID", str(edge.pid)], capture_output=True) if os.name == "nt" else edge.kill()
         sheet = Image.open(shot).convert("RGB")
-    pieces = rects[f"/{page}"]
+    pieces = rects[f"/scene/{page}"]
     assert sheet.size == (W * SCALE, H * SCALE), sheet.size
     for name, (x, y, w, h) in pieces.items(): sheet.crop([v * SCALE for v in (x, y, x + w, y + h)]).save(TEX / f"{name}.png", compress_level=1)
     sheet.resize((W // 2, H // 2), Image.LANCZOS).save(TEX / f"_{re.split(r"[.?]", page)[-1].replace("html", "art")}.png"); return f"{page}: {len(pieces)} textures: {', '.join(pieces)}"

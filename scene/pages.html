@@ -75,8 +75,8 @@ const WASTE=[
  // /lab/ "Upgrades": 1.31 to 1.32
  waste(['rehearsed it once, go live'],X,['it stopped halfway and rolled back,','safely. my rehearsal had only covered','a clean start.'],['build that exact half-upgraded state','on a throwaway cluster, get past it','there, then go again'],T(130,260,'1.31','',48)+arrow(250,246,470,246)+T(500,260,'1.32','',48)+curve(480,300,350,400,220,300,'r')+T(300,420,'back','r',40)),
 ];
-const put=(id,c,x,y,w,h,s)=>document.write(`<div data-tex="${id}" class="${c}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><svg viewBox="0 0 ${w} ${h}">${s}</svg></div>`);
+const put=(id,c,x,y,w,h,s)=>document.body.insertAdjacentHTML('beforeend',`<div data-tex="${id}" class="${c}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><svg viewBox="0 0 ${w} ${h}">${s}</svg></div>`);
 if(location.search!='?waste')PAD.forEach((s,i)=>put('pad-'+(i+1),'pad',i%3*1015,(i/3|0)*735,1000,720,s));
 if(location.search!='?pad')WASTE.forEach((s,i)=>put('waste-'+(i+1),'waste',i%4*755,(location.search?0:2940)+(i/4|0)*1070,740,1050,s));
 </script>
-<script>fetch('/pages.html'+location.search,{method:'POST',body:JSON.stringify(Object.fromEntries([...document.querySelectorAll('[data-tex]')].map(e=>[e.dataset.tex,[e.offsetLeft,e.offsetTop,e.offsetWidth,e.offsetHeight]])))})</script>
+<script>fetch('',{method:'POST',body:JSON.stringify(Object.fromEntries([...document.querySelectorAll('[data-tex]')].map(e=>[e.dataset.tex,[e.offsetLeft,e.offsetTop,e.offsetWidth,e.offsetHeight]])))})</script>

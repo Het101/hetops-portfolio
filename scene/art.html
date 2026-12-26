@@ -63,13 +63,13 @@ keys.innerHTML=K.map((r,j)=>{let x=0;return r.map(k=>{const m=k.match(/^(.+?)(?:
 <script>
 {const c=city.getContext('2d'),W=1800,H=2200;let s=11;const R=()=>(s=s*16807%2147483647)/2147483647;
  let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#070d1f');g.addColorStop(.45,'#101f3f');g.addColorStop(.72,'#233c66');g.addColorStop(1,'#3b4f74');c.fillStyle=g;c.fillRect(0,0,W,H);
- for(let i=0;i<170;i++){c.fillStyle=`rgba(220,232,255,${.15+R()*.6})`;const r=R()<.1?3:1.6;c.beginPath();c.arc(R()*W,R()*H*.5,r,0,7);c.fill()}
- c.fillStyle='#fff3da';c.shadowColor='#ffe9bd';c.shadowBlur=120;c.beginPath();c.arc(1240,690,74,0,7);c.fill();c.shadowBlur=0;c.fillStyle='#ecdcbc';[[1216,668,15],[1262,706,21],[1222,722,9]].forEach(a=>{c.beginPath();c.arc(...a,0,7);c.fill()});
+ for(let i=0;i<170;i++){c.fillStyle=`rgba(220,232,255,${.15+R()*.6})`;const r=R()<.1?3:1.6;c.beginPath();c.arc(R()*W,R()*H*.5,r,0,7);c.fill();}
+ c.fillStyle='#fff3da';c.shadowColor='#ffe9bd';c.shadowBlur=120;c.beginPath();c.arc(1240,690,74,0,7);c.fill();c.shadowBlur=0;c.fillStyle='#ecdcbc';[[1216,668,15],[1262,706,21],[1222,722,9]].forEach(a=>{c.beginPath();c.arc(...a,0,7);c.fill();});
  [['#1c3154',900,120,.2],['#122240',1180,160,.3],['#0a1427',1480,220,.36]].forEach(([col,top,bw,lit],L)=>{for(let x=-40;x<W;){const w=bw*(.6+R()*.8),h=top+R()*430*(1-.12*L);c.fillStyle=col;c.fillRect(x,h,w,H);
-   if(R()<.3){c.fillRect(x+w/2-4,h-90,8,90);c.fillStyle='#ff5b45';c.beginPath();c.arc(x+w/2,h-92,7,0,7);c.fill()} else if(R()<.4){c.fillRect(x+w*.2,h-34,w*.6,34)}
-   const cw=5+L*2.2,ch=7.5+L*3,gx=cw*1.9,gy=ch*1.75;for(let y=h+26;y<H;y+=gy){const row=R();for(let k=x+14;k<x+w-cw-8;k+=gx)if(R()<lit*(row<.2?2.1:.75)){c.fillStyle=R()<.76?`rgba(255,${190+R()*40|0},${110+R()*60|0},${.55+R()*.45})`:`rgba(190,220,255,${.4+R()*.5})`;c.fillRect(k,y,cw,ch)}}
-   x+=w+(R()<.3?14:2)}
-   const f=c.createLinearGradient(0,H*.55,0,H);f.addColorStop(0,'#3c5a8a00');f.addColorStop(1,L<2?'#4a6a9a55':'#0a142600');c.fillStyle=f;c.fillRect(0,0,W,H)})}
+   if(R()<.3){c.fillRect(x+w/2-4,h-90,8,90);c.fillStyle='#ff5b45';c.beginPath();c.arc(x+w/2,h-92,7,0,7);c.fill();} else if(R()<.4){c.fillRect(x+w*.2,h-34,w*.6,34);}
+   const cw=5+L*2.2,ch=7.5+L*3,gx=cw*1.9,gy=ch*1.75;for(let y=h+26;y<H;y+=gy){const row=R();for(let k=x+14;k<x+w-cw-8;k+=gx)if(R()<lit*(row<.2?2.1:.75)){c.fillStyle=R()<.76?`rgba(255,${190+R()*40|0},${110+R()*60|0},${.55+R()*.45})`:`rgba(190,220,255,${.4+R()*.5})`;c.fillRect(k,y,cw,ch);}}
+   x+=w+(R()<.3?14:2);}
+   const f=c.createLinearGradient(0,H*.55,0,H);f.addColorStop(0,'#3c5a8a00');f.addColorStop(1,L<2?'#4a6a9a55':'#0a142600');c.fillStyle=f;c.fillRect(0,0,W,H);});}
 </script>
 
 <div data-tex="id-techdome" class="id" style="left:2724px;top:1210px;width:400px;height:620px"><div class="top" style="background:#d8562b">Techdome</div><span class="ph"></span><s></s><b>Het Patel</b><i>DevOps Engineer II</i><i>Aug 2025 to now</i></div>
@@ -79,14 +79,14 @@ keys.innerHTML=K.map((r,j)=>{let x=0;return r.map(k=>{const m=k.match(/^(.+?)(?:
 
 <!-- medal relief: white is high, black is low -->
 <script>
-const medal=(id,x,a,b,mid)=>{const pts=(n,R,r)=>[...Array(n*2)].map((_,k)=>{const q=k%2?r:R,t=Math.PI*k/n;return[500+q*Math.sin(t),500-q*Math.cos(t)]}),S=pts(5,215,88);
- document.write(`<div data-tex="${id}" class="medal" style="left:${x}px;top:1940px;width:480px;height:480px"><svg viewBox="0 0 1000 1000"><circle cx="500" cy="500" r="500" fill="#fff"/><circle cx="500" cy="500" r="452" fill="#3a3a3a"/><circle cx="500" cy="500" r="292" fill="#d8d8d8"/><circle cx="500" cy="500" r="276" fill="#2a2a2a"/>
- ${S.map((p,k)=>{const n=S[(k+1)%10];return`<path d="M500 500L${p}L${n}z" fill="${k%2?'#8c8c8c':'#fff'}"/>`}).join('')}
- <defs><path id="${id}u" d="M146 500a354 354 0 0 1 708 0"/><path id="${id}d" d="M110 500a390 390 0 0 0 780 0"/></defs><g font-family="Archivo" font-weight="760" font-size="66" letter-spacing="2" fill="#fff" text-anchor="middle"><text><textPath href="#${id}u" startOffset="50%">${a}</textPath></text><text><textPath href="#${id}d" startOffset="50%">${b}</textPath></text></g></svg></div>`)};
+const medal=(id,x,a,b,mid)=>{const pts=(n,R,r)=>[...Array(n*2)].map((_,k)=>{const q=k%2?r:R,t=Math.PI*k/n;return[500+q*Math.sin(t),500-q*Math.cos(t)];}),S=pts(5,215,88);
+ document.body.insertAdjacentHTML('beforeend',`<div data-tex="${id}" class="medal" style="left:${x}px;top:1940px;width:480px;height:480px"><svg viewBox="0 0 1000 1000"><circle cx="500" cy="500" r="500" fill="#fff"/><circle cx="500" cy="500" r="452" fill="#3a3a3a"/><circle cx="500" cy="500" r="292" fill="#d8d8d8"/><circle cx="500" cy="500" r="276" fill="#2a2a2a"/>
+ ${S.map((p,k)=>{const n=S[(k+1)%10];return`<path d="M500 500L${p}L${n}z" fill="${k%2?'#8c8c8c':'#fff'}"/>`;}).join('')}
+ <defs><path id="${id}u" d="M146 500a354 354 0 0 1 708 0"/><path id="${id}d" d="M110 500a390 390 0 0 0 780 0"/></defs><g font-family="Archivo" font-weight="760" font-size="66" letter-spacing="2" fill="#fff" text-anchor="middle"><text><textPath href="#${id}u" startOffset="50%">${a}</textPath></text><text><textPath href="#${id}d" startOffset="50%">${b}</textPath></text></g></svg></div>`);};
 medal('medal-sih',0,'SMART INDIA HACKATHON','FINALIST 2022');medal('medal-genai',490,'GENAI HACKATHON','DATAGROKR');
 </script>
 
 <div data-tex="estop" style="left:410px;top:2440px;width:600px;height:600px;background:#f2b824;color:#17181c;text-align:center;font-weight:800;font-stretch:112%"><div style="font-size:66px;letter-spacing:-.01em;padding-top:26px">NIGHT SHIFT</div><div style="position:absolute;bottom:30px;width:100%;font-size:42px;font-weight:700">press to break prod</div></div>
 <div data-tex="holo-ring" style="left:1020px;top:2440px;width:600px;height:600px;background:#0a0d12"><svg viewBox="0 0 600 600"><defs><path id="hr" d="M300 300m-262 0a262 262 0 1 1 524 0a262 262 0 1 1-524 0"/></defs><text font-family="Archivo" font-weight="640" font-size="27" letter-spacing="5.2" fill="#b9c4d4"><textPath href="#hr">THREADVAULT / DNS INTELLIGENCE / RADAR CLOUD / RESTORE DRILL / DEV TOOLKIT /</textPath></text></svg></div>
 <div data-tex="rack" style="left:1630px;top:2440px;width:900px;height:560px;background:#12161d;color:#dfe6f0;font-weight:620;font-size:44px"><div style="height:140px;padding:44px 0 0 40px">lab</div><div style="height:140px;padding:44px 0 0 40px">staging</div><div style="height:140px;padding:44px 0 0 40px">ops</div></div>
-<script>fetch('/art.html',{method:'POST',body:JSON.stringify(Object.fromEntries([...document.querySelectorAll('[data-tex]')].map(e=>[e.dataset.tex,[e.offsetLeft,e.offsetTop,e.offsetWidth,e.offsetHeight]])))})</script>
+<script>fetch('',{method:'POST',body:JSON.stringify(Object.fromEntries([...document.querySelectorAll('[data-tex]')].map(e=>[e.dataset.tex,[e.offsetLeft,e.offsetTop,e.offsetWidth,e.offsetHeight]])))})</script>
