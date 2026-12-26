@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>deck, on its own</title>
+<!-- The deck without the page round it, for checking the picture against a Blender still. Serve the repo and open /scene/try.html -->
+<style>@font-face{font-family:Archivo;src:url(/assets/fonts/Archivo.woff2);font-weight:100 900}@font-face{font-family:"JetBrains Mono";src:url(/assets/fonts/JetBrainsMono.woff2)}body{margin:0;background:#04070c;overflow:hidden}canvas{width:100vw;height:100vh;display:block;touch-action:none}</style>
+<canvas id="c"></canvas>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+<script type="module">
+import { start } from '/deck.js';
+window.log = []; addEventListener('error', (e) => log.push(e.message)); addEventListener('unhandledrejection', (e) => log.push(String(e.reason?.stack || e.reason)));
+window.deck = await start({ canvas: c, onPick: (n) => deck.go(n), onPhase: (p) => log.push(p) });
+deck.products([{ name: 'DNS Intelligence', line: 'is this domain safe to send mail to?', figure: 'globe' }, { name: 'Threadvault', line: 'chat history you own', figure: 'vault' }, { name: 'Radar Cloud', line: 'old versions, before the bill', figure: 'radar' }, { name: 'Restore Drill', line: 'backups, restored and checked', figure: 'drill' }, { name: 'Dev Toolkit', line: 'small tools for every day', figure: 'kit' }, { name: 'Kubernetes lab', line: 'a real cluster you can break', figure: 'helm' }]);
+deck.data({ live: { up: 6, total: 6, services: [['hetops.dev', 55], ['DNS Intelligence', 0], ['Radar Cloud', 56], ['Dev Toolkit', 55], ['Status', 78], ['Analytics', 76]].map(([name, ms]) => ({ name, ms, up: true })) }, lab: { incidents: [{ title: 'Nuke the clinic namespace', note: 'recovered in 115 s' }, { title: 'Traffic spike', note: 'recovered in 101 s' }] }, shipped: [['21 Dec', 'Threadvault 0.15', 'copies chat into your own Postgres'], ['31 Oct', 'Chaos API', '15 ways to break my cluster'], ['25 Oct', 'Kubernetes 1.35', '0 of 593 probes failed'], ['24 Oct', 'Change Timeline', 'what changed, and when'], ['7 Oct', 'Restore Drill 0.3', 'proves a backup restores']].map(([when, name, what]) => ({ when, name, what })) });
+</script>

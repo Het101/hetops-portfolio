@@ -1,7 +1,7 @@
 name: codeql
 
-# app.js is the only code here, but it is the code every visitor runs: it
-# builds DOM from data and wires up the command palette and the copy button.
+# the site's own scripts are the only code here, but they are what every visitor runs: it
+# builds DOM from live data and wires up the domain checker and the copy button.
 # CodeQL reads it for DOM XSS and similar, so a careless innerHTML is flagged
 # before it ships rather than after.
 on:

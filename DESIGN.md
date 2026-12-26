@@ -1,159 +1,74 @@
 ---
 name: hetops.dev
-description: The site is an eye that wakes up and shows what it watches.
+description: A clay desk at night, wired to real production. Every object opens one part of the page.
 colors:
-  lid-dark: "#08090a"
-  lid-dark-2: "#0f1112"
-  lid-dark-3: "#171a1b"
-  sclera: "#efe9dd"
-  sclera-2: "rgba(239, 233, 221, 0.76)"
-  sclera-3: "rgba(239, 233, 221, 0.6)"
-  rule: "rgba(239, 233, 221, 0.1)"
-  rule-strong: "rgba(239, 233, 221, 0.18)"
-  iris-gold: "#e3a944"
-  iris-gold-hi: "#f0bd5e"
-  gold-ink: "#1d1404"
-  iris-moss: "#45b88d"
-  moss-text: "#74d3ab"
+  night: "#0c1622"
+  night-2: "#121f2e"
+  night-3: "#1b2b3e"
+  bar: "#101b2a"
+  paper: "#f4ecdc"
+  paper-2: "#e9dec8"
+  type: "#1b2230"
+  type-2: "#4d5363"
+  rust: "#a83f12"
+  clay-orange: "#f08a55"
+  mint: "#74d3ab"
+  green-on-paper: "#1c6a4e"
+  red: "#c9341f"
   alert: "#ef7a64"
 typography:
-  display:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(2.5rem, 4.6vw, 4.5rem)"
-    fontWeight: 760
-    lineHeight: 0.98
-    letterSpacing: "-0.04em"
-  heading:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(2.2rem, 4.4vw, 3.6rem)"
-    fontWeight: 700
-    lineHeight: 1
-    letterSpacing: "-0.035em"
-  chart-row:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "calc(var(--s) * clamp(2.6rem, 8.4vw, 7.6rem))"
-    fontWeight: 800
-    lineHeight: 1
-    letterSpacing: "0.02em"
-  body:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "16px"
-    fontWeight: 400
-    lineHeight: 1.6
-  data:
-    fontFamily: "JetBrains Mono, ui-monospace, monospace"
-    fontSize: "13px"
-    fontWeight: 500
-    lineHeight: 1.5
-rounded:
-  pill: "999px"
-  image: "14px"
-  panel: "22px"
-spacing:
-  gutter: "32px"
-  section: "180px"
-  section-mobile: "112px"
-components:
-  button-gold:
-    backgroundColor: "{colors.iris-gold}"
-    textColor: "{colors.gold-ink}"
-    rounded: "{rounded.pill}"
-    height: "50px"
-    padding: "0 24px"
-  button-gold-hover:
-    backgroundColor: "{colors.iris-gold-hi}"
-  button-line:
-    textColor: "{colors.sclera}"
-    rounded: "{rounded.pill}"
-    height: "50px"
-    padding: "0 24px"
-  input-domain:
-    backgroundColor: "{colors.lid-dark-2}"
-    textColor: "{colors.sclera}"
-    rounded: "{rounded.pill}"
-    height: "54px"
-    padding: "0 22px"
-  orbit-node:
-    backgroundColor: "#0b0d0e"
-    rounded: "{rounded.pill}"
-    size: "48px"
+  heading: { fontFamily: "Archivo", fontSize: "clamp(1.75rem, 3.2vw, 2.3rem)", fontWeight: 700, lineHeight: 1.06, letterSpacing: "-0.025em" }
+  body: { fontFamily: "Archivo", fontSize: "16px", fontWeight: 400, lineHeight: 1.6 }
+  data: { fontFamily: "JetBrains Mono", fontSize: "13px", fontWeight: 500 }
+rounded: { sheet: "18px", control: "12px" }
 ---
 
-# Design System: hetops.dev
+# Design system: hetops.dev
 
-## Overview
+## The idea
 
-**Creative North Star: "The Watching Eye."** Het's work is observability: watching production so problems are seen before they become incidents. The page makes that literal. A closed eye wakes on load, flutters, and opens. His tools orbit inside a generative iris, his results sit in the white of the eye wired to it by gold veins, and it looks at whatever you point at. The page ends with a small eye that closes.
+**The Night Shift.** Het's headquarters at night: a clay desk where everything he does has a place. Look around freely, click an
+object, and the camera flies to it while a sheet of paper slides in with the words. Press the red button and something breaks: the
+lights turn red, the dog barks, clay Het spins round to the screens, the cluster heals, and dawn comes up over the city.
 
-The voice is precise and calm, not neon. The palette comes from a hazel iris on lid-dark ground. Shapes are almonds, rings and lenses. Structure is 1px rules and space, never boxes.
+It is always honest. The red button is a drill and says so; the same alarm goes off by itself when a real service is down or when
+somebody is breaking the real lab.
 
-## Colors
+## How it is made
 
-### Primary
-- **Iris Gold** `#e3a944`: focus, numbers, the primary action, the 20/200 chart row, veins and progress rings. Hover lifts to `#f0bd5e`.
+- `scene/` builds the desk in Blender from code: `clay.py` (materials, shapes), `figures.py` (Het, his wife, the dog), `deck.py`
+  (where everything stands), `art.py` with `art.html` and `pages.html` (everything printed or handwritten), `check.py` (fails if two
+  things overlap or hide each other), `bake.py` (shapes and light for the browser). It never ships: the Dockerfile leaves it out.
+- `assets/deck/` is what `bake.py` writes: `deck.bin` (shapes), `deck.json` (where things are), and three layers of light
+  (night, alarm, dawn) that the browser mixes. **Shapes and light belong together: bake both or neither.**
+- `deck.js` draws the desk and moves what moves. `screens.js` paints the three monitors from live data. `app.js` owns the page.
+- `index.html` is a normal page with every word in it. Without WebGL, without JavaScript, with data saver on, or by choice
+  ("Read it as a plain page"), it stays one. With the desk, each `<section>` becomes a sheet beside its object (`data-deck`).
 
-### Secondary
-- **Iris Moss** `#45b88d` (text tint `#74d3ab`): things that are live, links, the brand mark, and "ok" states.
+## Adding something
 
-### Neutral
-- **Lid Dark** `#08090a` is the ground, with `#0f1112` and `#171a1b` for inputs and code.
-- **Sclera** `#efe9dd` is the type colour. Secondary text is sclera at 0.76 and tertiary at 0.6, both at or above 4.5:1 on the ground.
-- **Rules** are sclera at 0.10 and 0.18.
-- **Alert** `#ef7a64` is used only for errors and failed states.
+1. A new tool: an `<article>` in `#work` with `data-line` (the hologram's caption) and `data-figure` (one of `FIGURE` in `deck.js`).
+2. A release: an `<li>` at the top of `#log`. The tall screen shows the first five.
+3. A new object: build it in `scene/deck.py`, run `check.py`, bake, give it a camera in `VIEWS` and a name in `NAMES`.
 
-### Lab tiers (/lab only)
-- Each means only "this tier, healthy": web `#8fc0ff`, api Iris Moss, data `#9573ee`, jobs (worker, nightly report) a quiet sand `#7f7a72`. Their lightness differs so they stay apart under red-green colour blindness. Broken is still Alert, starting is hollow, and gold is still only the Argo CD arc.
+## Colour
 
-### Named Rules
-- **One Pupil Rule.** The pupil is exactly the ground colour, so the dive lands on the page itself with no seam.
-- **Gold Means Look Here.** Gold marks one thing per region: a number, an action, or a progress mark. Never a fill for decoration.
+- **Night** is the room and the ground of every other page. **Paper** is anything you read beside the desk.
+- **The logo is a status light.** The H and its glow are green (`#10b981`) when all is well, orange while something is being fixed or only the lab is broken, red when something is down. Never use it as decoration in another colour.
+- **Orange** is for what you press. On paper it darkens to rust `#a83f12` so text passes 4.5:1.
+- **Mint** means live and healthy; on paper it is `#1c6a4e`. **Red** is the button, the alarm and real failures, nothing else.
+- Lab tiers (`/lab` only) mean "this tier, healthy": web `#8fc0ff`, api mint, data `#9573ee`, jobs `#7f7a72`.
 
-## Typography
+## Type, shape, motion
 
-**Archivo** (variable width and weight) for everything a person reads; **JetBrains Mono** only for code, CI job names, commands and measurements such as acuity labels and domains.
+- Archivo for everything a person reads; JetBrains Mono only for commands, code and readings on a screen.
+- Sheets have 18px corners, controls 12px. Buttons look pressed out of clay: a light top edge and a dark bottom one.
+- Figures move twelve times a second, like clay on film. The camera and the paper move smoothly.
+- Reduced motion: no flights, no flicker, no pulsing alarm; the camera cuts straight to each object.
 
-### Hierarchy
-- **Display**: Archivo 112% width, weight 760, `clamp(2.5rem, 4.6vw, 4.5rem)`, line-height 0.98.
-- **Section heading**: 115% width, weight 700, `clamp(2.2rem, 4.4vw, 3.6rem)`.
-- **Chart rows**: weight 800, uppercase, each row scaled by `--s` from 1 down to 0.25, like a Snellen chart. Minimum 17px.
-- **Problem lines**: 20px, weight 500, 104% width.
-- **Body**: 16 to 18px at 1.6, secondary sclera, measure up to about 58ch.
+## Rules
 
-### Named Rules
-- **Wide Means Display.** Width above 100% belongs to headings, never to body text.
-
-## Layout
-
-- **Container:** a single 1180px wrap with 32px gutters (20px on mobile).
-- **Section rhythm:** sections open 180px apart (112px on mobile), with more space above a heading than below it.
-- **Hero:** a full viewport. The almond eye is `min(1120px, 94vw, (100dvh - 340px) * 2.5)` wide at 5:2. A caption sits under it, then a two-column row: H1 left, lede and actions right.
-- **Mobile:** below 760px the eye becomes 1.55:1 and the sclera results move into a two-column list under it.
-
-## Elevation & Depth
-
-The page is flat. Depth comes from the iris itself (limbal ring, pupil shadow) and from one neutral offset shadow under primary buttons and orbit nodes. No glows and no coloured halos.
-
-## Shapes
-
-- **Interactive controls:** pills (999px), echoing the iris.
-- **Screenshots:** a 14px image radius with no frame.
-- **Recurring forms:** the almond (hero eye, contact eye) and the ring (Threadvault stage, release ring, scope).
-- **Never:** boxed cards.
-
-## Components
-
-- **Eye (hero, three.js in eye3d.js):** a 3D eyeball with a seeded iris texture (gold to moss fibres, collarette, limbal ring), clearcoat wetness and a clear cornea for highlights, inside dark lid shells with lashes. It wakes (closed, flutter, open), blinks every 5 to 10s, follows the pointer, and looks at and dilates for the tool you point at. Two tilted orbits circle it: the six tools as buttons (inner) and results plus stack (outer), drawn as DOM so text stays crisp and links work; items behind the eye are hidden. No WebGL shows a CSS iris fallback; reduced motion renders it open and still.
-- **Circle rule:** anything inside a ring (story stage, release ring) is inset to fit within the circle and clipped to it; sizes inside scale with the circle (container units).
-- **Eye chart:** rows of shrinking type, each labelled with a mono acuity mark and a line of fine print beneath. On hover-capable devices the rows you aren't hovering blur.
-- **Lens:** screenshots carry a 190px gold-ringed loupe at 2.4x that follows a fine pointer.
-- **Release ring:** the CI stages sit around a ring with `main` at the centre. The gold arc runs stage by stage while the ring is visible.
-- **Buttons:**
-  - Gold pill: Email me, Check.
-  - Line pill: Résumé.
-
-## Do's and Don'ts
-
-- **Do** wire new results or tools into the eye: a new tool gets an orbit node, and a new headline number gets a sclera label and a chart row.
-- **Do** keep every motion off under `prefers-reduced-motion`. The eye then renders open and still, and the dive is skipped.
-- **Don't** add boxed cards, eyebrow labels above headings, gradient text, or glow shadows.
-- **Don't** use mono as decoration; it is for code and measurement only.
+- One sheet at a time, beside its object, never over it.
+- Everything on the desk is also in "Everything", as an ordinary link. Nothing is reachable only by clicking in the picture.
+- No invented numbers. The screens show live data or say they have no answer.
+- The figures are clay, modelled by hand from photos that stay private. No photo is ever published.

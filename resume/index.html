@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Résumé: Het Patel, DevOps Engineer II</title>
+<meta name="description" content="Résumé of Het Patel, DevOps Engineer II: Kubernetes, Terraform and GitOps in production, and open-source tools built from real incidents.">
+<link rel="canonical" href="https://hetops.dev/resume/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/resume/resume.css">
+</head>
+<body>
+<p class="bar"><a href="/">Back to HQ</a><a class="get" href="/Het_Patel_Resume.pdf" download data-umami-event="resume-download" data-umami-event-from="resume">Download PDF</a></p>
+<main>
+<header>
+  <h1>Het Patel</h1>
+  <p class="role">DevOps Engineer II: Kubernetes, platform engineering, infrastructure as code</p>
+  <p class="contact"><a href="tel:+918153083020">+91 81530 83020</a> <a href="mailto:patel.x.het@gmail.com">patel.x.het@gmail.com</a> <a href="https://www.linkedin.com/in/het11/">linkedin.com/in/het11</a> <a href="https://github.com/Het101">github.com/Het101</a> <a href="https://hetops.dev">hetops.dev</a> <span>Open to remote</span></p>
+</header>
+
+<section><h2>Summary</h2>
+<p>DevOps engineer with 3+ years building and running production infrastructure on Azure, AWS and OCI. At Techdome I own the infrastructure of a multi-tenant healthcare platform and am the escalation point when production breaks. Outside work I run HetOps: three servers, a public Kubernetes lab anyone can break, and open-source tools that each began as a real incident.</p></section>
+
+<section><h2>Experience</h2>
+<article><h3>Techdome <span>DevOps Engineer II</span></h3><p class="when">Aug 2025 to now, Indore</p>
+<ul>
+<li><b>Cut client onboarding from 2.5 hours to under 20 minutes</b> for 20+ production tenants with a zero-touch Terraform and GitHub Actions pipeline that gives each client an isolated 3-app stack.</li>
+<li><b>Ended manual QA environments, with 1,000+ provisioned so far,</b> by building PR Preview: a PR comment starts a full isolated Azure stack, and merging tears it down, inside Azure Policy cost limits.</li>
+<li><b>Put 100% of Azure infrastructure in Terraform</b> (networking, NSGs, autoscaling, cost limits) as reusable modules, deployed through Azure DevOps.</li>
+<li><b>Standardised CI/CD across 30 repositories:</b> 50+ workflows running 6,600+ jobs a week on reusable GitHub Actions pipelines.</li>
+<li><b>Made every release auditable and reversible in one click</b> for 7 applications and 5 Helm charts across dev, UAT and production, by moving deployments to Argo CD.</li>
+<li>Lead the team’s infrastructure design decisions and mentor junior engineers on CI/CD and incident response.</li>
+</ul></article>
+
+<article><h3>HetOps <span>Founder and sole engineer</span></h3><p class="when">2026 to now, hetops.dev</p>
+<ul>
+<li><b>Upgraded Kubernetes from 1.32 to 1.35 on two live clusters with 0 of 593 health probes failed,</b> each step rehearsed in CI, then on staging, then in production.</li>
+<li><b>Opened a real cluster for anyone to break</b> at hetops.dev/lab: 15 failure experiments, a 99% SLO whose error budget freezes the experiments when spent, and Argo CD putting everything back from git.</li>
+<li><b>Run 3 Ubuntu servers and 3 Kubernetes clusters as code:</b> 76 workloads in 25 Argo CD apps, hosts in Ansible with nightly drift checks, and patching in a fixed staging, ops, production order that stops at the first failure.</li>
+<li><b>Prove backups by restoring them:</b> Restore Drill restores every production database into a throwaway copy every 6 hours and publishes the evidence.</li>
+<li><b>Secured the platform in layers:</b> Linkerd mTLS from ingress to database, Falco runtime detection, CrowdSec bans at Cloudflare’s edge, Sealed Secrets, and weekly image scans that went from 75 high and critical CVEs to 0.</li>
+<li><b>Root-caused pods bypassing the Tailscale tunnel</b> to an iptables packet mark that Calico and Tailscale both use, then fixed it across the fleet, staging first.</li>
+</ul></article>
+
+<article><h3>DataGrokr <span>DevOps Engineer</span></h3><p class="when">Jul 2023 to Jul 2025, Bangalore</p>
+<ul>
+<li><b>Cut deployment time by 60%</b> with Jenkins, Docker and Terraform pipelines, and kept services at 99.9% uptime.</li>
+<li><b>Cut incident detection from 1 hour to 5 minutes</b> with AWS alerting on CloudTrail, Lambda and SNS.</li>
+<li><b>Cut failed deployments by 45%</b> with SonarQube quality gates and pipeline status checks on Spring Boot services.</li>
+<li><b>Cut security incidents by 30%</b> by automating security-agent rollout to 50+ Linux EC2 hosts with least-privilege IAM.</li>
+</ul></article>
+
+<article><h3>DataGrokr <span>DevOps Engineer Intern</span></h3><p class="when">Jan 2023 to Jun 2023, Bangalore</p>
+<ul><li>Built a Jenkins controller with Dockerised build agents, and Docker Compose and Kubernetes environments watched by CloudWatch and Prometheus.</li></ul></article>
+</section>
+
+<section><h2>Open source and products</h2>
+<dl>
+<dt>Threadvault</dt><dd>CLI and library that mirrors, migrates and repairs Azure Communication Services chat history. It began as my repair of a migration of 7,200 threads that put the wrong author on 7,022 messages. On npm at 0.15, with 2,300+ downloads in the last month. TypeScript, PostgreSQL.</dd>
+<dt>Retirement Radar, Radar Cloud</dt><dd>Read-only AWS scanner for EKS, RDS, ElastiCache, OpenSearch, MSK and Lambda versions about to cost extended-support fees. CLI on npm, plus a hosted service with alerts.</dd>
+<dt>DNS Intelligence</dt><dd>26 checks on a domain’s DNS, TLS and email security, counting SPF lookups through nested includes. Free and paid plans. Took it from 62 code-scanning alerts to 0.</dd>
+<dt>HetOps Control</dt><dd>One dashboard to see, and safely act on, every server, cluster and app in the fleet.</dd>
+</dl></section>
+
+<section><h2>Skills</h2>
+<dl>
+<dt>Cloud</dt><dd>Azure (AKS, App Service, Key Vault, DNS, DevOps), AWS (EKS, EC2, Lambda, CloudTrail, Route 53), OCI, GCP</dd>
+<dt>Kubernetes</dt><dd>kubeadm, etcd, Helm, Argo CD, Calico, Linkerd, Gateway API, cert-manager, OpenShift</dd>
+<dt>Automation</dt><dd>Terraform, Ansible, GitHub Actions, Azure DevOps, Jenkins, GitLab CI, Bash, Python, TypeScript</dd>
+<dt>Observability</dt><dd>Prometheus, Grafana, Loki, Elasticsearch, OpenTelemetry, Splunk, CloudWatch, Uptime Kuma</dd>
+<dt>Security</dt><dd>Falco, CrowdSec, Trivy, Semgrep, CodeQL, SonarQube, Sealed Secrets, Vault, IAM</dd>
+</dl></section>
+
+<section><h2>Education and awards</h2>
+<article><h3>CHARUSAT University <span>B.Tech, Computer Engineering, CGPA 9.52/10</span></h3><p class="when">2019 to 2023, Gujarat</p>
+<ul>
+<li><b>Smart India Hackathon 2022:</b> national finalist and team lead.</li>
+<li><b>DataGrokr generative AI hackathon:</b> led a team of three to build a RAG quiz app, recognised company-wide.</li>
+<li><b>Certified Kubernetes Administrator (CKA):</b> in progress.</li>
+</ul></article></section>
+</main>
+</body>
+</html>

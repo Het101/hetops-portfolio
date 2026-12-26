@@ -39,7 +39,7 @@ jobs:
           node - > "$RUNNER_TEMP/paths" <<'JS'
           const fs = require('fs');
           const seen = new Set();
-          for (const file of ['index.html', 'app.js', 'site.webmanifest']) {
+          for (const file of ['index.html', 'app.js', 'deck.js', 'resume/index.html', 'site.webmanifest']) {
             const text = fs.readFileSync(file, 'utf8');
             // A whole quoted string, so a regex literal like /x"/g is not a path.
             const re = /(["'])(?:https:\/\/hetops\.dev)?(\/[A-Za-z0-9_][^"'?#\s]*)(?:[?#][^"'\s]*)?\1/g;
@@ -53,10 +53,13 @@ jobs:
           JS
           echo "$(wc -l < "$RUNNER_TEMP/paths") local paths, all present"
 
-      # A syntax error in app.js does not fail anything at deploy time. The page
-      # loads, every animation and the command palette are simply dead.
-      - name: app.js parses
-        run: node --check app.js
+      # A syntax error in these does not fail anything at deploy time. The page
+      # loads, but the desk never lights up and the live numbers stay empty.
+      - name: the desk's scripts parse
+        run: |
+          node --check app.js
+          node --check deck.js
+          node --check screens.js
 
       - name: lab console logic
         run: |
@@ -90,7 +93,7 @@ jobs:
               echo "::error::$p is in the repo but the image returns $code (missing from the Dockerfile COPY?)"
               exit 1
             fi
-          done < <(cat "$RUNNER_TEMP/paths"; echo /lab/lab.js; echo /lab/core.js)   # the lab page loads these two as modules
+          done < <(cat "$RUNNER_TEMP/paths"; printf '%s\n' /lab/lab.js /lab/core.js; git ls-files assets/deck | sed 's|^|/|')   # loaded by scripts, by name
           echo "image serves the page and every local path"
 
           # The headers are the site's own security posture; a DevOps portfolio that
@@ -100,13 +103,15 @@ jobs:
             grep -qi "^$h:" headers.txt || { echo "::error::response is missing $h"; exit 1; }
           done
           grep -qi '^content-encoding: gzip' headers.txt || { echo "::error::styles.css is not compressed"; exit 1; }
+          curl -s -D bin.txt -o /dev/null -H 'Accept-Encoding: gzip' http://localhost:8080/assets/deck/deck.bin
+          grep -qi '^content-encoding: gzip' bin.txt || { echo "::error::deck.bin is not compressed"; exit 1; }
           if grep -qi '^server: nginx/' headers.txt; then echo "::error::nginx version is exposed"; exit 1; fi
           code=$(curl -s -o nf.html -w '%{http_code}' http://localhost:8080/definitely-not-a-page)
-          [ "$code" = "404" ] && grep -q 'Nothing here for the eye to watch' nf.html || { echo "::error::custom 404 is not served (got $code)"; exit 1; }
+          [ "$code" = "404" ] && grep -q 'This page ended up on the floor' nf.html || { echo "::error::custom 404 is not served (got $code)"; exit 1; }
           curl -fs -o /dev/null http://localhost:8080/.well-known/security.txt || { echo "::error::security.txt is missing"; exit 1; }
 
           # The CSP allows the one inline script (the import map) by hash. Editing the
-          # import map without updating the hash would silently break the 3D eye.
+          # import map without updating the hash would silently break the 3D desk.
           node scripts/check-csp.mjs headers.txt
           echo "headers, compression, 404 and CSP hashes all check out"
 

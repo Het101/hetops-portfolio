@@ -69,11 +69,11 @@ if [ "$(git config --get rebase.gpgsign)" != "true" ]; then
 fi
 
 # --- 3. The script has to parse -----------------------------------------------
-# A syntax error in app.js fails nothing at deploy time; the page just loads
-# with every animation and the command palette dead.
-if echo "$staged" | grep -qx 'app.js'; then
+# A syntax error in these fails nothing at deploy time; the page just loads
+# with a dark desk and no live numbers.
+if echo "$staged" | grep -qE '^(app|deck|screens)\.js$'; then
   if command -v node > /dev/null 2>&1; then
-    node --check app.js || fail "app.js has a syntax error."
+    for f in app.js deck.js screens.js; do node --check "$f" || fail "$f has a syntax error."; done
   else
     echo "pre-commit: note — node is not installed, skipping the app.js syntax check (CI still runs it)." >&2
   fi
