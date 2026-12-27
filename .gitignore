@@ -1,1 +1,5 @@
 .impeccable/review/
+
+# built from scene/art.html by scene/art.py
+scene/tex/
+scene/__pycache__/

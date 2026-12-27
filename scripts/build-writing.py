@@ -85,7 +85,7 @@ def page(title, desc, canon, og, body, kind='article'):
   <title>{html.escape(title)}</title>
   <meta name="description" content="{html.escape(desc)}">
   <link rel="canonical" href="https://hetops.dev{canon}">
-  <meta name="theme-color" content="#08090a">
+  <meta name="theme-color" content="#0b1420">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="{kind}">
@@ -123,7 +123,6 @@ def page(title, desc, canon, og, body, kind='article'):
     <nav aria-label="HetOps tools"><a href="https://dns.hetops.dev">DNS</a><a href="https://tools.hetops.dev">Tools</a><a href="https://status.hetops.dev">Status</a></nav>
     <span class="copyright">© 2026 Het Patel</span>
   </footer>
-  <script src="/case.js" defer></script>
 </body>
 </html>
 '''
@@ -164,5 +163,5 @@ index = f'''    <section class="cs-hero">
       <ul class="posts wr-list">{items}
       </ul>
     </section>'''
-(ROOT / 'writing' / 'index.html').write_text(page('Writing · Het Patel', 'Post-mortems, production lessons and the reasoning behind the tools, by Het Patel.', '/writing/', 'og.png', index, 'website'), encoding='utf-8', newline='\n')
+(ROOT / 'writing' / 'index.html').write_text(page('Writing · Het Patel', 'Post-mortems, production lessons and the reasoning behind the tools, by Het Patel.', '/writing/', 'og.jpg', index, 'website'), encoding='utf-8', newline='\n')
 print('built', [e[4] for e in entries] + ['/writing/'])

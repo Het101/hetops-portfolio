@@ -1,0 +1,82 @@
+<!doctype html><meta charset="utf-8"><title>HQ scratchpad</title>
+<!-- The scratchpad (pad-1..10) and the wasted papers (waste-1..6). Every one is a real problem: sources are in the comments.
+     Drawn by hand-ish code: lines wobble, but always the same way. scene/art.py photographs this page too. -->
+<style>
+*{margin:0;box-sizing:border-box}body{width:3040px;height:5100px;position:relative;background:#000}
+[data-tex]{position:absolute;overflow:hidden}
+.pad{background:linear-gradient(#9fb4c44d 1.5px,#0000 1.5px) 0 0/25px 25px,linear-gradient(90deg,#9fb4c44d 1.5px,#0000 1.5px) 0 0/25px 25px,#f8f4ea}
+.waste{background:repeating-linear-gradient(#0000 0 46px,#8fb0c466 46px 48px) 0 96px,linear-gradient(90deg,#0000 84px,#dd7d6e88 84px 86px,#0000 86px),#f7f1e1}
+svg{position:absolute;inset:0;width:100%;height:100%}
+text{font-family:"Ink Free","Segoe Print",cursive;font-weight:700;fill:#23222c}
+path{fill:none;stroke:#23222c;stroke-width:4.4;stroke-linecap:round;stroke-linejoin:round}
+.r{stroke:#c43f22}.g{stroke:#1f7355}.b{stroke:#3557a8}text.r{fill:#c43f22;stroke:none}text.g{fill:#1f7355;stroke:none}text.b{fill:#3557a8;stroke:none}
+</style><body><script>
+let seed=5;const R=(a=1)=>((seed=seed*16807%2147483647)/2147483647-.5)*2*a;
+const line=(x1,y1,x2,y2,c='')=>{const l=Math.hypot(x2-x1,y2-y1),w=Math.min(5,l*.02+1),q=t=>[x1+(x2-x1)*t+R(w),y1+(y2-y1)*t+R(w)];return`<path class="${c}" d="M${x1+R(2)} ${y1+R(2)}C${q(.33)} ${q(.66)} ${x2+R(2)} ${y2+R(2)}"/>`};
+const box=(x,y,w,h,c='')=>line(x-3,y,x+w+3,y,c)+line(x+w,y-2,x+w,y+h+3,c)+line(x+w+2,y+h,x-2,y+h,c)+line(x,y+h+2,x,y-3,c);
+const arrow=(x1,y1,x2,y2,c='')=>{const a=Math.atan2(y2-y1,x2-x1),h=20;return line(x1,y1,x2,y2,c)+line(x2-h*Math.cos(a-.5),y2-h*Math.sin(a-.5),x2,y2,c)+line(x2-h*Math.cos(a+.5),y2-h*Math.sin(a+.5),x2,y2,c)};
+const curve=(x1,y1,cx,cy,x2,y2,c='')=>{const a=Math.atan2(y2-cy,x2-cx),h=20;return`<path class="${c}" d="M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}"/>`+line(x2-h*Math.cos(a-.5),y2-h*Math.sin(a-.5),x2,y2,c)+line(x2-h*Math.cos(a+.5),y2-h*Math.sin(a+.5),x2,y2,c)};
+const oval=(x,y,rx,ry,c='')=>{const a=R(9),b=R(9);let d='';for(let k=0;k<=52;k++){const t=k/50*2*Math.PI-2;d+=(k?'L':'M')+(x+(rx+4*Math.sin(t*2+a)+k*.12)*Math.cos(t)).toFixed(1)+' '+(y+(ry+3*Math.sin(t*3+b)+k*.1)*Math.sin(t)).toFixed(1)}return`<path class="${c}" d="${d}"/>`};
+const T=(x,y,s,c='',z=36)=>`<text x="${x}" y="${y}" class="${c}" font-size="${z}" transform="rotate(${R(.7).toFixed(2)} ${x} ${y})">${s}</text>`;
+const cross=(x,y,s=26,c='r')=>line(x-s,y-s,x+s,y+s,c)+line(x+s,y-s,x-s,y+s,c);
+const tick=(x,y,c='g')=>`<path class="${c}" d="M${x} ${y}l15 18l29-42"/>`;
+const title=(s,w)=>T(42,82,s,'',56)+line(44,104,44+w,102,'r');
+const lines=(x,y,a,c='',z=36,g=46)=>a.map((s,i)=>T(x,y+i*g,s,c,z)).join('');
+const bx=(x,y,w,s,c='')=>box(x,y,w,74,c)+T(x+22,y+49,s);
+
+const PAD=[
+ // hetops-k8s-lab, Calico and Tailscale packet marks; /lab/ "Network"
+ title('why do pods skip the tunnel?',690)+bx(52,166,150,'pod')+arrow(212,204,290,204)+bx(300,166,190,'Calico')+line(500,204,556,204)+cross(596,204)+bx(640,166,250,'tailscale0')+`<path class="r" d="M398 252q8 90 96 100q150 14 296-2"/>`+arrow(770,351,800,348,'r')+T(470,404,'leaves by eth0 instead!','r')
+  +T(56,500,'same packet mark','g',48)+oval(238,484,212,56,'g')+lines(48,592,['both use one iptables bit, so','routing picks the wrong table'])+T(48,690,'fix: give Calico its own bits','r')
+  +box(620,450,326,226)+lines(646,502,['1 staging','2 ops','3 production'],'',36,64)+tick(884,488)+tick(884,552)+tick(884,616),
+ // threadvault/docs/postmortem-acs-chat-migration.md
+ title('7,022 messages, wrong name',650)+bx(52,160,230,'old chat')+arrow(292,198,398,198)+bx(408,160,190,'replay')+arrow(608,198,714,198)+bx(724,160,226,'new chat')+T(276,262,'who sent it?','',30)+T(606,262,'"system"','r',34)
+  +lines(52,330,['reading a chat works (our database)','replying fails: 403 (their service)'])+line(52,402,560,400,'')+T(52,452,'two bugs, not one:','r',44)+lines(52,512,['1  it can only send as itself','2  nobody was added back to the chats'])
+  +T(52,650,'saved: the old dump kept the real sender','g',40)+line(52,668,700,666,'g')+oval(808,470,130,84,'g')+T(724,462,'nobody lost','g')+T(740,504,'a message','g'),
+ // restore-drill, /work/restore-drill/
+ title('is the backup any good?',560)+T(52,168,'"job succeeded" only proves it ran.')+T(52,214,'could be empty. could be weeks old.')
+  +['find newest','restore','prove it','destroy it'].map((s,i)=>{const p=[[64,300],[560,300],[560,520],[64,520]][i];return bx(p[0],p[1],300,(i+1)+'  '+s,i==2?'g':'')}).join('')+arrow(374,338,548,338)+arrow(710,384,710,508)+arrow(548,558,376,558)+arrow(206,508,206,386)
+  +T(400,456,'every 6 h','r',44)+T(64,678,'never touches the live database','g'),
+ // hetops-k8s-lab upgrades, /lab/ "Upgrades"
+ title('1.32 to 1.35, nobody notices',690)+`<path d="M70 600h170v-90h200v-90h200v-90h230"/>`+T(100,578,'1.32')+T(286,490,'1.33')+T(486,400,'1.34')+T(700,310,'1.35','g',46)
+  +lines(60,190,['one version at a time.','each step: CI first, then staging,','then the real one.'])+T(560,520,'probe every site, all the time','b',32)+T(560,590,'0 of 593 failed','g',52)+line(560,612,900,608,'g')+T(560,672,'if staging fails, stop.','r'),
+ // hetops-k8s-lab outside watcher, /lab/ "Outside"
+ title('who watches the watcher?',590)+box(80,210,270,150)+T(112,276,'server 1','',40)+T(112,326,'every site + alarms','',26)+box(630,210,270,150)+T(662,276,'server 2','',40)+T(662,326,'another account','',26)
+  +curve(362,240,490,160,618,240,'g')+curve(618,330,490,410,362,330,'g')+T(410,182,'you ok?','g',32)+T(410,418,'you ok?','g',32)
+  +lines(60,510,['if server 1 dies, its alarm dies too.','so each one shouts when the other','goes quiet for five minutes.'])+T(60,686,'tested by switching each side off','r')+tick(660,672),
+ // hetops-dns, /work/dns-intelligence/
+ title('why does this SPF fail?',540)+bx(60,170,230,'your SPF')+[[380,130,'mail'],[380,250,'crm'],[380,370,'invoices']].map(([x,y,s])=>arrow(298,206,x-10,y+38)+bx(x,y,200,s)).join('')+[[690,100,3],[690,232,4],[690,364,4]].map(([x,y,n],i)=>arrow(590,168+i*120,x-8,y+40)+T(x+10,y+54,'+'+n+' hidden','r')).join('')
+  +T(60,540,'looks like 3 lookups. it is 14.','r',48)+line(60,560,690,556,'r')+T(60,626,'over 10, every receiver rejects it.')+T(60,680,'so count them the way mail servers do','g'),
+ // hetops-k8s-lab #12
+ title('delete it all. does it come back?',760)+T(56,172,'rebuild order matters:')+[['-3','guardrails'],['-2','secrets'],['-1','database changes'],['0','the app']].map(([n,s],i)=>T(66,262+i*92,n,'b',44)+box(150,214+i*92,340,66,i==3?'g':'')+T(172,260+i*92,s)+(i<3?arrow(320,284+i*92,320,302+i*92):'')).join('')
+  +lines(560,260,['before: the database step','ran first and waited for','secrets that did not','exist yet.'],'r',34)+T(560,490,'so it waited forever.','r',34)+T(560,590,'now it heals itself:','g',40)+T(560,646,'115 seconds','g',58),
+ // /lab/ error budget
+ title('how broken is too broken?',600)+T(56,180,'99% of visits good, over 7 days')+box(60,240,860,90)+line(836,240,834,330,'r')+Array.from({length:12},(_,i)=>line(842+i*6.6,328,848+i*6.6,244,'r')).join('')+T(330,298,'99% good','g',44)+T(700,390,'1% to spend','r',40)
+  +T(56,470,'= about 100 minutes a week','',46)+lines(56,556,['every experiment spends some.','spent it all? no more breaking things','until it recovers.'])+oval(800,570,120,70,'b')+T(728,562,'a budget,','b',34)+T(728,602,'not a wish','b',34),
+ // radar-cloud, /work/radar-cloud/
+ title('can a customer trick my scanner?',760)+bx(60,170,210,'attacker','r')+arrow(280,208,390,208,'r')+bx(400,170,220,'my scanner')+arrow(630,208,740,208)+bx(750,170,200,'victim')
+  +T(60,312,'"please scan account 1234"','r',38)+T(60,362,'...which is not theirs.')+T(60,460,'one secret per customer, made by me,','g')+T(60,506,'checked by AWS. the browser never sets it.','g')
+  +T(60,612,'and the role can only read:')+T(60,662,'11 actions, all Describe or List')+tick(660,650),
+ title('your problem goes here',540)+box(60,160,880,400)+T(330,340,'what is breaking?','b',52)+curve(640,470,760,520,800,600,'r')+T(560,650,'patel.x.het@gmail.com','r',40)
+];
+const waste=(t,a,why,ok,draw)=>T(110,84,t[0],'',50)+(t[1]?T(110,142,t[1],'',50):'')+draw+T(110,560,'why it failed','r',44)+line(110,576,370,574,'r')+lines(110,628,why,'',37,48)+T(110,858,'what worked','g',44)+line(110,874,340,872,'g')+lines(110,926,ok,'g',37,48)+`<path class="r" style="stroke-width:7;opacity:.82" d="${a}"/>`;
+const X='M96 190Q330 330 660 500M650 180Q400 330 110 505';
+const WASTE=[
+ // hetops-k8s-lab #115, #116
+ waste(['give it a bit more CPU'],X,['throttled half the time, then 29%.','it barely uses CPU. it needs a short','burst, and a small limit cuts it off.'],['size the limit for the burst,','not the average: 300m'],T(130,230,'50m')+arrow(230,218,330,218)+T(350,230,'100m')+`<path d="M130 460h500M130 460v-160M140 450h90l10-130l12 130h120l10-130l12 130h120l10-130l12 130h70"/>`+line(130,372,630,370,'r')+T(560,360,'limit','r',30)),
+ // threadvault post-mortem
+ waste(['403? must be the login'],X,['the first place we looked, and wrong.','the copy never added people back to','their chats, and only members can post.'],['add everyone back, then read it','back and compare'],bx(130,210,190,'user')+arrow(330,248,440,248)+bx(450,210,190,'chat')+T(330,330,'403 Forbidden','r',44)+T(130,430,'token? expired? scope? clock?')),
+ // hetops-k8s-lab #12
+ waste(['run the database step','before everything'],X,['after a full wipe it waited for a','secret, and the secret waited for it.','a deadlock, only on a cold start.'],['guardrails, secrets, database, app.','then delete it all again to prove it'],bx(130,220,230,'database')+bx(430,380,200,'secret')+curve(370,250,560,260,540,370,'r')+curve(420,430,240,440,240,304,'r')),
+ // hetops-k8s-lab #132, #133
+ waste(['staging passed, ship it'],X,['the real one crash-looped twice.','staging started clean. the real one','had 11 days of old config on its disk.'],['rehearse on old state,','not on a fresh install'],bx(130,200,220,'staging','g')+tick(380,234)+bx(130,340,220,'the lab','r')+cross(410,376,22)+T(470,390,'x2','r',48)),
+ // hetops-k8s-lab #210
+ waste(['read the reply,','then check it'],X,['the reply was a web page saying 502.','reading it as data crashed the job','and hid the real error.'],['check the status first.','now it is on a sticky note'],T(130,250,'data = res.json()')+T(130,310,'if (!res.ok) ...')+curve(520,240,640,280,520,306,'r')+T(130,440,'&lt;html&gt; 502 Bad Gateway','r',40)),
+ // /lab/ "Upgrades": 1.31 to 1.32
+ waste(['rehearsed it once, go live'],X,['it stopped halfway and rolled back,','safely. my rehearsal had only covered','a clean start.'],['build that exact half-upgraded state','on a throwaway cluster, get past it','there, then go again'],T(130,260,'1.31','',48)+arrow(250,246,470,246)+T(500,260,'1.32','',48)+curve(480,300,350,400,220,300,'r')+T(300,420,'back','r',40)),
+];
+const put=(id,c,x,y,w,h,s)=>document.body.insertAdjacentHTML('beforeend',`<div data-tex="${id}" class="${c}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><svg viewBox="0 0 ${w} ${h}">${s}</svg></div>`);
+if(location.search!='?waste')PAD.forEach((s,i)=>put('pad-'+(i+1),'pad',i%3*1015,(i/3|0)*735,1000,720,s));
+if(location.search!='?pad')WASTE.forEach((s,i)=>put('waste-'+(i+1),'waste',i%4*755,(location.search?0:2940)+(i/4|0)*1070,740,1050,s));
+</script>
+<script>fetch('',{method:'POST',body:JSON.stringify(Object.fromEntries([...document.querySelectorAll('[data-tex]')].map(e=>[e.dataset.tex,[e.offsetLeft,e.offsetTop,e.offsetWidth,e.offsetHeight]])))})</script>

@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Het Patel: DevOps engineer building tools from production incidents</title>
-  <meta name="description" content="Het Patel, DevOps Engineer II in Mumbai. Multi-cloud Kubernetes at work; open-source tools like Threadvault, DNS Intelligence and Retirement Radar for everyone else.">
+  <meta name="description" content="Step into my HQ: a clay desk you can explore, wired to the production I run. Het Patel, DevOps Engineer II in Mumbai. Kubernetes at work, open-source tools for everyone else.">
   <link rel="canonical" href="https://hetops.dev/">
-  <meta name="theme-color" content="#08090a">
+  <meta name="theme-color" content="#0b1420">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -15,606 +15,368 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://hetops.dev/">
   <meta property="og:title" content="Het Patel: I turn production incidents into tools">
-  <meta property="og:description" content="DevOps Engineer II in Mumbai. Threadvault, DNS Intelligence, Retirement Radar and multi-cloud Kubernetes.">
-  <meta property="og:image" content="https://hetops.dev/assets/og/og.png">
+  <meta property="og:description" content="Step into my HQ: a clay desk you can explore, wired to the production I run.">
+  <meta property="og:image" content="https://hetops.dev/assets/og/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://hetops.dev/assets/og/og.png">
+  <meta name="twitter:image" content="https://hetops.dev/assets/og/og.jpg">
 
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Het Patel","url":"https://hetops.dev/","jobTitle":"DevOps Engineer II","worksFor":{"@type":"Organization","name":"Techdome"},"address":{"@type":"PostalAddress","addressLocality":"Mumbai","addressCountry":"IN"},"alumniOf":"CHARUSAT University","sameAs":["https://github.com/Het101","https://www.linkedin.com/in/het11/","https://medium.com/@het101"]}
   </script>
 
-  <script src="/gate.js"></script>
   <link rel="preload" href="/assets/fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/home.css">
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+  <script src="/app.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#work">Skip to my work</a>
 
-  <div class="intro-overlay" id="intro">
-    <div class="intro-eye" id="introEye" aria-hidden="true">
-      <div class="ie-eye" id="ieEye"><canvas class="ie-iris" id="ieIris"></canvas></div>
-      <svg class="ie-lids" id="ieLids"><path class="ie-lid"/><path class="ie-lid low"/><path class="ie-lashes"/></svg>
+  <!-- The deck. With WebGL the canvas draws over the picture and every section below becomes a sheet beside it;
+       without it, this is a picture and the sections are an ordinary page. -->
+  <header class="hq" id="top" data-section="hero">
+    <img class="poster" src="/assets/deck/poster.webp" width="1920" height="1080" fetchpriority="high" alt="My HQ at night, modelled in clay: a desk with three screens, ID cards and medals on the wall, a scratchpad, a hologram, a dog, and small figures of my wife and me.">
+    <canvas id="deck" aria-hidden="true"></canvas>
+    <div class="hello">
+      <h1>I turn production incidents into tools.</h1>
+      <p>Het Patel, DevOps Engineer II at Techdome, Mumbai.</p>
     </div>
-    <button class="intro-skip" type="button">Skip intro</button>
-  </div>
-  <script src="/intro.js"></script>
-
-  <header class="nav" id="nav">
-    <a class="brand" href="#top" aria-label="HetOps, back to top"><svg class="brand-mark" aria-hidden="true" viewBox="10 22 80 56"><rect x="10" y="22" width="24" height="56" rx="5"/><rect x="66" y="22" width="24" height="56" rx="5"/><rect x="33" y="46" width="34" height="8"/><circle cx="50" cy="50" r="11"/></svg><span>HetOps</span></a>
-    <nav class="nav-links" aria-label="Sections">
-      <a href="#experience" data-nav="experience">Experience</a>
-      <a href="#work" data-nav="work">Work</a>
-      <a href="#lab" data-nav="lab">Lab</a>
-      <a href="#live" data-nav="live">Live</a>
-      <a href="#how-i-ship" data-nav="how-i-ship">How I ship</a>
-      <a href="#contact" data-nav="contact">Contact</a>
-    </nav>
-    <div class="nav-actions">
-      <button class="nav-btn" id="paletteBtn" type="button" aria-label="Open quick navigation" data-umami-event="palette-open" data-umami-event-from="nav"><i class="ph ph-magnifying-glass" aria-hidden="true"></i><kbd>Ctrl K</kbd></button>
-      <a class="nav-cv" href="/Het_Patel_Resume.pdf" target="_blank" rel="noopener" data-umami-event="resume-download" data-umami-event-from="nav">Résumé</a>
-      <button class="nav-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i class="ph ph-list" aria-hidden="true"></i></button>
-    </div>
+    <p class="tag" id="tag" aria-hidden="true"></p>
+    <p class="say" id="say" role="status"></p>
   </header>
 
-  <div class="sheet" id="menu" hidden>
-    <nav aria-label="Menu">
-      <a href="#experience">Experience</a>
+  <nav class="bar" aria-label="Around the desk">
+    <a class="me" href="#top"><b>Het Patel<i>, DevOps engineer</i></b><span>I turn production incidents into tools</span></a>
+    <div class="stops">
       <a href="#work">Work</a>
-      <a href="#lab">Lab</a>
+      <a href="#experience">Experience</a>
       <a href="#live">Live</a>
-      <a href="#how-i-ship">How I ship</a>
-      <a href="#writing">Writing</a>
+      <a href="#lab">Lab</a>
+      <a href="#notes">Notes</a>
       <a href="#contact">Contact</a>
-    </nav>
-    <a class="btn btn-line" href="/Het_Patel_Resume.pdf" target="_blank" rel="noopener" data-umami-event="resume-download" data-umami-event-from="menu">Résumé (PDF)</a>
-  </div>
-
-  <dialog class="palette" id="palette" aria-label="Quick navigation">
-    <div class="palette-box">
-      <div class="palette-search">
-        <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
-        <input id="paletteInput" type="text" placeholder="Jump to a section, project or action" autocomplete="off" aria-label="Search" aria-controls="paletteList">
-        <kbd>Esc</kbd>
-      </div>
-      <ul class="palette-list" id="paletteList" role="listbox"></ul>
     </div>
-  </dialog>
+    <button class="all-btn" type="button" popovertarget="all">Everything</button>
+    <a class="cv" href="#resume">Résumé</a>
+    <button class="red" id="night" type="button" hidden>Break something</button>
+  </nav>
+  <div class="all" id="all" popover>
+    <h2>On the desk</h2>
+    <ul>
+      <li><a href="#work"><b>Hologram</b><span>My products, one by one</span></a></li>
+      <li><a href="#experience"><b>ID cards</b><span>Where I have worked</span></a></li>
+      <li><a href="#awards"><b>Medals</b><span>Two won, one in progress</span></a></li>
+      <li><a href="#live"><b>Left screen</b><span>Production, right now</span></a></li>
+      <li><a href="#lab"><b>Middle screen</b><span>The Kubernetes lab you can break</span></a></li>
+      <li><a href="#shipped"><b>Tall screen</b><span>What I shipped lately</span></a></li>
+      <li><a href="#notes"><b>Scratchpad</b><span>Ten pages of problem solving</span></a></li>
+      <li><a href="#failed"><b>Crumpled papers</b><span>Six ideas that failed</span></a></li>
+      <li><a href="#writing"><b>Sticky notes</b><span>Longer writing</span></a></li>
+      <li><a href="#how-its-wired"><b>Server rack</b><span>How it all connects</span></a></li>
+      <li><a href="#how-i-ship"><b>Keyboard</b><span>How a change reaches production</span></a></li>
+      <li><a href="#watchdog"><b>The dog</b><span>Who watches the watcher</span></a></li>
+      <li><a href="#resume"><b>Folder</b><span>My résumé</span></a></li>
+      <li><a href="#us"><b>The two of us</b><span>Best seats on the desk</span></a></li>
+      <li><a href="#contact"><b>Coffee</b><span>Bring me a problem</span></a></li>
+    </ul>
+    <button class="btn" id="plain" type="button" hidden>Read it as a plain page</button>
+  </div>
 
   <main id="main">
 
-    <!-- Hero: a 3D eye wakes up; Het's tools and results orbit it -->
-    <section class="hero" id="top" data-section="hero">
-      <div class="hero-copy">
-        <h1>I turn production incidents into <em>tools</em>.</h1>
-        <p class="lede">Het Patel, DevOps Engineer II at Techdome, Mumbai. Multi-cloud Kubernetes at work, open-source tools for everyone else.</p>
-        <div class="ctas">
-          <a class="btn btn-gold" href="mailto:patel.x.het@gmail.com" data-umami-event="email-click" data-umami-event-from="hero"><i class="ph ph-envelope-simple" aria-hidden="true"></i>Email me</a>
-          <a class="btn btn-line" href="/Het_Patel_Resume.pdf" target="_blank" rel="noopener" data-umami-event="resume-download" data-umami-event-from="hero"><i class="ph ph-file-text" aria-hidden="true"></i>Résumé (PDF)</a>
-        </div>
-        <ul class="proof" aria-label="Live from production">
-          <li data-proof="up" hidden><a href="#live"><i class="led"></i><b></b> services up</a></li>
-          <li data-proof="lab" hidden><a href="#lab"><i class="led"></i>Kubernetes lab <span></span></a></li>
-          <li data-proof="drill" hidden><a href="#live"><i class="led"></i><b></b> backups restored <span></span></a></li>
-          <li data-live-hide hidden><a href="#work"><b data-live="npmAll"></b> npm installs last month</a></li>
-        </ul>
-        <p class="eye-caption" id="eyeCaption" aria-live="polite">The eye watches what I run. Point at a tool on its inner orbit.</p>
-      </div>
-      <div class="eye-stage" id="eyeStage">
-        <div class="eye-fallback" aria-hidden="true"><span></span></div>
-        <div class="eye-body" id="eyeBody">
-          <canvas class="eye-canvas" id="eyeCanvas" aria-hidden="true"></canvas>
-          <a class="dock-hit" href="#contact" tabindex="-1" aria-label="Facing a DevOps problem? Get in touch"></a>
-          <span class="dock-note" aria-hidden="true">Stuck in production? I have an eye on it.</span>
-          <a class="watch-pill dock-watch" href="https://status.hetops.dev" target="_blank" rel="noopener" data-watch hidden data-umami-event="outbound" data-umami-event-target="status-dock"><i></i><span></span></a>
-        </div>
-        <a class="watch-pill hero-watch" href="https://status.hetops.dev" target="_blank" rel="noopener" data-watch hidden data-umami-event="outbound" data-umami-event-target="status-hero"><i></i><span></span></a>
-        <ul class="orbits" id="orbits" aria-label="My tools, results and stack"></ul>
-      </div>
-    </section>
+  <section id="work" data-deck="hologram" data-one="project" aria-labelledby="work-h">
+    <h2 id="work-h">Every tool here started as a real problem</h2>
+    <article id="story" data-line="chat history you own" data-figure="vault">
+      <h3>Threadvault <small>Open source, on npm</small></h3>
+      <p class="lead">A chat migration broke 7,200 threads. The repair became an open-source tool.</p>
+      <p>Moving 7,200 Azure chat threads to a new resource left 7,022 messages with the wrong author, and every thread refused replies. Both were fixable only because the export had kept each message's real sender.</p>
+      <p>Threadvault now finds those failures before a migration does, and keeps a live copy of your chat in your own Postgres.<span data-live-hide hidden> <b data-live="npm"></b> npm installs last month.</span></p>
+      <img src="/assets/img/doctor-output.webp" width="1400" height="806" loading="lazy" alt="Threadvault doctor output in a terminal: the checks it runs on a chat export before a migration.">
+      <p class="keys"><a class="btn main" href="/work/threadvault/" data-umami-event="project-link" data-umami-event-project="case-threadvault">Case study</a><a class="btn" href="https://github.com/Het101/threadvault" target="_blank" rel="noopener" data-umami-event="project-link" data-umami-event-project="threadvault-source">Source</a><a class="btn" href="https://github.com/Het101/threadvault/blob/main/docs/postmortem-acs-chat-migration.md" target="_blank" rel="noopener" data-umami-event="project-link" data-umami-event-project="threadvault-postmortem">Post-mortem</a></p>
+    </article>
+    <article id="dns" data-line="is this domain safe to send mail to?" data-figure="globe">
+      <h3>DNS Intelligence <small>Live</small></h3>
+      <p class="lead">An SPF record that needs more than 10 lookups fails, and nested includes hide the real count.</p>
+      <p>26 checks across DNS, TLS, security headers, DNSSEC, email authentication and reputation. It counts SPF lookups through every include, the way mail servers do. Free for one domain; Pro and Team plans add monitoring and alerts.</p>
+      <form class="check" id="checkForm" novalidate>
+        <label for="checkInput">Try it on your own domain</label>
+        <div><input id="checkInput" name="domain" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="yourcompany.com" aria-describedby="checkHelp checkErr"><button class="btn main" id="checkGo" type="submit">Check</button></div>
+        <p class="fine" id="checkHelp">Public DNS and TLS only. Nothing is stored. Or try <button type="button" data-try="github.com">github.com</button>, <button type="button" data-try="hetops.dev">hetops.dev</button>.</p>
+        <p class="err" id="checkErr" role="alert" hidden></p>
+        <div aria-live="polite"><dl class="rows" id="checkOut" hidden></dl><p id="checkMore"></p></div>
+      </form>
+      <img src="/assets/img/shots/dns-report.webp" width="1800" height="1125" loading="lazy" alt="DNS Intelligence report for github.com: health score 87, grade A, with DNS records, certificate, email security and blacklist status.">
+      <p class="keys"><a class="btn main" href="/work/dns-intelligence/" data-umami-event="project-link" data-umami-event-project="case-dns-intelligence">Case study</a><a class="btn" href="https://dns.hetops.dev" target="_blank" rel="noopener" data-umami-event="project-link" data-umami-event-project="dns-live">Open it</a><a class="btn" href="https://dns.hetops.dev/spf-checker" target="_blank" rel="noopener" data-umami-event="project-link" data-umami-event-project="dns-spf-checker">SPF checker</a><a class="btn" href="https://github.com/Het101/hetops-dns" target="_blank" rel="noopener" data-umami-event="project-link" data-umami-event-project="dns-source">Source</a></p>
+    </article>
+    <article id="radar" data-line="old versions, before the bill" data-figure="radar">
+      <h3>Radar Cloud <small>Live, with an open-source CLI</small></h3>
+      <p class="lead">AWS bills automatically for running old versions. EKS extended support alone is about $365 a month per cluster.</p>
+      <p><b>Retirement Radar</b> is the free command-line tool: it reads every region for versions near end of support, with the AWS source for every date.<span data-live-hide hidden> <b data-live="npmRadar"></b> npm installs last month.</span></p>
+      <p class="cmd"><code>npx retirement-radar scan</code></p>
+      <p><b>Radar Cloud</b> runs it for you through a read-only role, on a schedule, with email and Slack alerts and the monthly cost of each finding.</p>
+      <img src="/assets/img/radar-cloud-console.webp" width="1600" height="1033" loading="lazy" alt="Radar Cloud dashboard: an account&#x27;s monthly extended-support bill, the deadline radar with resources plotted by region and days to end of support, and the selected finding.">
+      <p class="keys"><a class="btn main" href="/work/radar-cloud/" data-umami-event="project-link" data-umami-event-project="case-radar-cloud">Radar Cloud</a><a class="btn" href="/work/retirement-radar/" data-umami-event="project-link" data-umami-event-project="case-retirement-radar">Retirement Radar</a><a class="btn" href="https://radar.hetops.dev" target="_blank" rel="noopener" data-umami-event="project-link" data-umami-event-project="radar-cloud">Open it</a><a class="btn" href="https://github.com/Het101/retirement-radar" target="_blank" rel="noopener" data-umami-event="project-link" data-umami-event-project="radar-source">CLI source</a><a class="btn" href="https://www.npmjs.com/package/retirement-radar" target="_blank" rel="noopener" data-umami-event="project-link" data-umami-event-project="radar-npm">npm</a></p>
+    </article>
+    <article id="restore-drill" data-line="backups, restored and checked" data-figure="drill">
+      <h3>Restore Drill <small>Live and open source</small></h3>
+      <p class="lead">A backup job that says "success" proves nothing. You learn the file is empty on the day you need it.</p>
+      <p>Every six hours it takes the newest offsite backup of each database, restores it into a throwaway copy, checks integrity, row counts and freshness, then destroys the copy. It speaks up by Slack, Discord or email when a drill fails.</p>
+      <p>It drills three of my own production databases today, and the evidence is public.</p>
+      <img src="/assets/img/shots/restore-drill.webp" width="1800" height="1125" loading="lazy" alt="Restore Drill evidence page: 3 of 3 backups restored, a verified stamp, and the four steps of the last drill: find, restore, prove, destroy.">
+      <p class="keys"><a class="btn main" href="/work/restore-drill/" data-umami-event="project-link" data-umami-event-project="case-restore-drill">Case study</a><a class="btn" href="https://drill.hetops.dev" target="_blank" rel="noopener" data-umami-event="project-link" data-umami-event-project="drill-live">Live evidence</a><a class="btn" href="https://github.com/Het101/restore-drill" target="_blank" rel="noopener" data-umami-event="project-link" data-umami-event-project="drill-source">Source</a></p>
+    </article>
+    <article id="toolkit" data-line="small tools for every day" data-figure="kit">
+      <h3>Dev Toolkit <small>Live</small></h3>
+      <p class="lead">100+ small tools for the things you search for every week.</p>
+      <p>Encoders, formatters, generators and converters, on one page.</p>
+      <p class="keys"><a class="btn main" href="https://tools.hetops.dev" target="_blank" rel="noopener" data-umami-event="project-link" data-umami-event-project="toolkit-live">Open it</a></p>
+    </article>
+    <article id="k8s" data-line="a real cluster you can break" data-figure="helm">
+      <h3>Kubernetes lab <small>Live</small></h3>
+      <p class="lead">A real cluster on my server that anyone can break, while you watch it put itself back.</p>
+      <p>It is on the middle screen, with what watches it and how it heals.</p>
+      <p class="keys"><a class="btn main" href="/lab/" data-umami-event="lab-open" data-umami-event-from="work">Break it</a><a class="btn" href="#lab">How it works</a><a class="btn" href="https://github.com/Het101/hetops-k8s-lab" target="_blank" rel="noopener" data-umami-event="outbound" data-umami-event-target="lab-repo">The GitOps repo</a></p>
+    </article>
+    <article id="tallybank" data-line="bank statements to Tally">
+      <h3>Tallybank <small>Private</small></h3>
+      <p class="lead">A guessed ledger misstates the books, and the error surfaces months later.</p>
+      <p>Turns bank statements into Tally vouchers for five family books. Every run must match the bank's own totals, and it never guesses:</p>
+      <dl class="rows"><div><dt>1 ledger fits</dt><dd>post it</dd></div><div><dt>none fits</dt><dd>default, or Suspense</dd></div><div><dt>2 or more fit</dt><dd class="bad">stop the whole run</dd></div></dl>
+      
+    </article>
+  </section>
 
-    <!-- Inside the eye: scroll flies through the iris into the work -->
-    <section class="inside" id="inside" data-section="inside" aria-label="Inside the eye">
-      <div class="inside-sticky">
-        <canvas class="inside-canvas" id="insideCanvas" aria-hidden="true"></canvas>
-        <ol class="inside-rail" aria-label="Stops on the journey">
-          <li><button type="button" data-p="0.03">Entrance</button></li>
-          <li><button type="button" data-p="0.25">Clusters</button></li>
-          <li><button type="button" data-p="0.48">Pipeline</button></li>
-          <li><button type="button" data-p="0.69">Cost</button></li>
-          <li><button type="button" data-p="0.9">Threadvault</button></li>
-        </ol>
-        <div class="inside-caps">
-          <div class="inside-cap" data-from="0" data-to="0.1"><h2>Inside the eye</h2><p>Everything you are about to fly past is something I run or built.</p></div>
-          <div class="inside-cap" data-from="0.15" data-to="0.36"><h2>100+ node clusters, three clouds</h2><p>One control plane across AWS, GCP and Azure. When a region fails, its workloads move to the others.</p></div>
-          <div class="inside-cap" data-from="0.38" data-to="0.58"><h2>Every change goes through the ring</h2><p>test, hygiene, analyze, stage, approve. Nothing reaches main until all five pass.</p></div>
-          <div class="inside-cap" data-from="0.6" data-to="0.8"><h2 aria-label="$2M a year, switched off"><span id="insideCounter">$2M</span> a year, switched off</h2><p>Cost automation finds idle cloud resources and right-sizes the rest. Saved over $2M a year.</p></div>
-          <div class="inside-cap" data-from="0.83" data-to="1"><h2>7,200 threads, history kept</h2><p>A chat migration broke every thread. The repair kept every author and became Threadvault.</p></div>
-        </div>
-      </div>
-    </section>
+  <section id="experience" data-deck="id_rail" aria-labelledby="experience-h">
+    <h2 id="experience-h">Three years of keeping production running</h2>
+    <ul class="big">
+      <li><b>10K</b> canary deploys with automatic rollback, through GitOps</li>
+      <li><b>100+</b> nodes across 3 clouds, under one control plane with failover</li>
+      <li><b>60%</b> faster deploys at 99.9% uptime, at DataGrokr</li>
+    </ul>
+    <article><h3>Techdome <small>Aug 2025 to now</small></h3><p><b>DevOps Engineer II.</b> Multi-cloud Kubernetes, cloud cost automation and GitOps delivery for production workloads.</p></article>
+    <article><h3>DataGrokr <small>2023 to 2025</small></h3><p><b>DevOps Engineer.</b> CI/CD pipelines, Kubernetes workloads and observability.</p></article>
+    <article><h3>CHARUSAT University <small>2019 to 2023</small></h3><p><b>B.Tech, Computer Engineering.</b></p></article>
+    <h3>People I have worked with</h3>
+    <figure><blockquote>“What sets Het apart is their ability to accelerate deployments while simultaneously strengthening security measures.”</blockquote><figcaption><b>Yashvardhan Singh Nathawat</b>, DevOps Engineer, Certa.ai</figcaption></figure>
+    <figure><blockquote>“Proactive and really intelligent about his approach to development and documentation.”</blockquote><figcaption><b>Dillon Omane</b>, Senior Software Engineer, Verisk</figcaption></figure>
+    <figure><blockquote>“Het's communication and writing skills make him stand out from the crowd.”</blockquote><figcaption><b>Iliyas Maner</b>, Lead Cloud Engineer, DataGrokr</figcaption></figure>
+    <h3>Works with</h3>
+    <p>Kubernetes, Terraform, Helm, Argo CD, Linkerd, GitHub Actions, Prometheus, Grafana, Elasticsearch, Falco, CrowdSec, Trivy, Semgrep, CodeQL, OWASP ZAP, Ansible, Vault, Traefik, Cloudflare, OpenTelemetry and n8n. AWS, GCP, Azure and Oracle Cloud. Python, TypeScript and Bash.</p>
+    <p class="keys"><a class="btn main" href="#resume">Résumé</a><a class="btn" href="https://www.linkedin.com/in/het11/details/recommendations/" target="_blank" rel="noopener" data-umami-event="outbound" data-umami-event-target="linkedin-recommendations">All recommendations</a></p>
+  </section>
 
-    <!-- Experience as an eye chart: the closer you look, the finer the print -->
-    <section class="exp wrap" id="experience" data-section="experience">
-      <header class="head">
-        <h2>Read the chart</h2>
-        <p class="sub">Three years of keeping production running. The closer you look, the finer the print.</p>
-      </header>
-      <ol class="chart">
-        <li style="--s: 1"><span class="acuity">20/200</span><span class="row">$2M SAVED</span><span class="fine">a year, by finding idle cloud resources and right-sizing the rest</span></li>
-        <li style="--s: 0.74"><span class="acuity">20/100</span><span class="row">10K DEPLOYS</span><span class="fine">canary releases with automated rollback, through GitOps</span></li>
-        <li style="--s: 0.56"><span class="acuity">20/70</span><span class="row">100+ NODES · 3 CLOUDS</span><span class="fine">one control plane across AWS, GCP and Azure, with automated failover</span></li>
-        <li style="--s: 0.43"><span class="acuity">20/50</span><span class="row">60% FASTER DEPLOYS · 99.9% UPTIME</span><span class="fine">CI/CD, Kubernetes workloads and observability at DataGrokr</span></li>
-        <li style="--s: 0.33"><span class="acuity">20/40</span><span class="row">62 → 0 OPEN SECURITY ALERTS</span><span class="fine">one triage pass on DNS Intelligence, every dismissal written down</span></li>
-        <li style="--s: 0.25"><span class="acuity">20/20</span><span class="row">7,200 THREADS · HISTORY KEPT · AUTHORS RESTORED</span><span class="fine">the chat migration that became Threadvault</span></li>
-      </ol>
-      <ol class="roles">
-        <li><span class="when">Aug 2025 to now</span><h3>DevOps Engineer II <span>Techdome</span></h3><p>Multi-cloud Kubernetes, cloud cost automation and GitOps delivery for production workloads.</p></li>
-        <li><span class="when">2023 to 2025</span><h3>DevOps Engineer <span>DataGrokr</span></h3><p>CI/CD pipelines, Kubernetes workloads and observability. Cut deployment time by 60% and kept services at 99.9% uptime.</p></li>
-        <li><span class="when">2019 to 2023</span><h3>B.Tech, Computer Engineering <span>CHARUSAT University</span></h3><p>Aiming to master DevOps end to end, by running every tool in production myself: service mesh, SIEM, runtime detection, GitOps. <a href="#lab">The Kubernetes lab below</a> is where that happens.</p></li>
-      </ol>
-      <p class="stackline"><b>Works with</b> Kubernetes, Terraform, Helm, Argo CD, Linkerd, GitHub Actions, Prometheus, Grafana, Elasticsearch and Kibana, Falco, CrowdSec, Sealed Secrets, Trivy, Semgrep, CodeQL, OWASP ZAP, Ansible, Vault, Traefik, Cloudflare, OpenTelemetry and n8n, on AWS, GCP, Azure and Oracle Cloud, in Python, TypeScript and Bash.</p>
-    </section>
+  <section id="awards" data-deck="medal_rail" aria-labelledby="awards-h">
+    <h2 id="awards-h">Two medals, and a ring for the next one</h2>
+    <article><h3>Smart India Hackathon <small>2022</small></h3><p>National finalist, and team lead.</p></article>
+    <article><h3>DataGrokr GenAI hackathon</h3><p>Led a team of three that built a RAG quiz app, recognised company-wide.</p></article>
+    <article><h3>Certified Kubernetes Administrator <small>next</small></h3><p>In progress. The hook is ready.</p></article>
+  </section>
 
-    <!-- Work: each tool under the lens -->
-    <section class="work wrap" id="work" data-section="work">
-      <header class="head">
-        <h2>Under the lens</h2>
-        <p class="sub">Every tool here started as a real problem. Look closely; the screenshots are the real thing.</p>
-      </header>
-      <!-- The console: pick a tool on the left; it opens in the one viewer on the right. Every screenshot shares one frame. -->
-      <div class="console" id="console">
-        <div class="console-list" role="tablist" aria-label="Tools" aria-orientation="vertical">
-          <article class="tool-item on" id="story" data-url="npx threadvault doctor" data-tag="npm">
-            <button class="tool-tab" type="button" role="tab" id="tab-story" aria-selected="true" aria-controls="viewer"><img src="/assets/brand/threadvault-icon.webp" width="30" height="30" alt=""><span><b>Threadvault</b><small>chat migration repair</small></span><i class="chip-k">npm</i></button>
-            <div class="tool-body">
-              <p class="problem">A chat migration broke 7,200 threads. The repair became an open-source CLI.</p>
-              <ol class="beats">
-                <li><b>The move</b> A resource move replayed 7,200 Azure Communication Services chat threads onto a new resource, with participants turned off.</li>
-                <li class="bad"><b>The damage</b> 7,022 messages showed the wrong author, and every thread rejected replies with <code>CommunicationError Forbidden</code>.</li>
-                <li><b>The repair</b> Both defects were fixable only because the extract had kept each message's original sender and every participant list.</li>
-                <li class="good"><b>The tool</b> I wrote the post-mortem, then turned the repair into Threadvault: an open-source CLI that finds these failures before a migration does.<span data-live-hide hidden> <span data-live="npm"></span> npm installs last month.</span></li>
-              </ol>
-              <div class="tool-keys">
-                <a class="btn btn-gold" href="/work/threadvault/" data-umami-event="project-link" data-umami-event-project="case-threadvault"><i class="ph ph-arrow-right" aria-hidden="true"></i>Case study</a>
-                <a class="key" href="https://github.com/Het101/threadvault" target="_blank" rel="noopener" data-umami-event="project-link" data-umami-event-project="threadvault-source"><i class="ph ph-github-logo" aria-hidden="true"></i>Source</a>
-                <a class="key" href="https://github.com/Het101/threadvault/blob/main/docs/postmortem-acs-chat-migration.md" target="_blank" rel="noopener" data-umami-event="project-link" data-umami-event-project="threadvault-postmortem"><i class="ph ph-file-text" aria-hidden="true"></i>Post-mortem</a>
-              </div>
-            </div>
-          </article>
+  <section id="live" data-deck="screen_live" aria-labelledby="live-h">
+    <h2 id="live-h">Production I run myself, right now</h2>
+    <p>Six services held to the bar I keep at work: watched from outside, backed up offsite, and every backup restored and checked every six hours.</p>
+    <h3>Serving <small id="estUp"></small></h3>
+    <dl class="rows" id="services"><div data-svc="hetops.dev"><dt>hetops.dev</dt><dd>checking</dd></div><div data-svc="DNS Intelligence"><dt>DNS Intelligence</dt><dd>checking</dd></div><div data-svc="Radar Cloud"><dt>Radar Cloud</dt><dd>checking</dd></div><div data-svc="Dev Toolkit"><dt>Dev Toolkit</dt><dd>checking</dd></div><div data-svc="Status"><dt>Status</dt><dd>checking</dd></div><div data-svc="Analytics"><dt>Analytics</dt><dd>checking</dd></div></dl>
+    <h3>Backups, restored</h3>
+    <dl class="rows" id="drills"><div data-drill="DNS Intelligence"><dt>DNS Intelligence <small>SQLite</small></dt><dd>checking</dd></div><div data-drill="Radar Cloud"><dt>Radar Cloud <small>SQLite</small></dt><dd>checking</dd></div><div data-drill="Analytics (Umami)"><dt>Analytics <small>PostgreSQL</small></dt><dd>checking</dd></div></dl>
+    <p class="fine" id="estAt">Live from the status page and Restore Drill.</p>
+    <p class="keys"><a class="btn main" href="https://status.hetops.dev" target="_blank" rel="noopener" data-umami-event="outbound" data-umami-event-target="estate-status">Status page</a><a class="btn" href="https://drill.hetops.dev" target="_blank" rel="noopener" data-umami-event="outbound" data-umami-event-target="estate-drill">Drill evidence</a></p>
+  </section>
 
-          <article class="tool-item" id="dns" data-url="dns.hetops.dev" data-tag="live" data-live-led>
-            <button class="tool-tab" type="button" role="tab" id="tab-dns" aria-selected="false" aria-controls="viewer" tabindex="-1"><img src="/assets/brand/dns-icon.svg" width="30" height="30" alt=""><span><b>DNS Intelligence</b><small>SPF, DMARC, certificates</small></span><i class="led" title="live"></i></button>
-            <div class="tool-body">
-              <p class="problem">An SPF record that needs more than 10 DNS lookups fails, and nested includes hide the real count.</p>
-              <p>A domain scanner with 26 checks across DNS, TLS, security headers, DNSSEC, email authentication and reputation. It counts SPF lookups through every nested include, the way mail servers do.</p>
-              <p>Free for one domain. Pro and Team plans, from $5 a month, add monitoring, alerts on certificate, SPF, DMARC, MX and nameserver changes, and automatic DMARC report collection.</p>
-              <div class="tool-keys">
-                <a class="btn btn-gold" href="/work/dns-intelligence/" data-umami-event="project-link" data-umami-event-project="case-dns-intelligence"><i class="ph ph-arrow-right" aria-hidden="true"></i>Case study</a>
-                <a class="key" href="https://dns.hetops.dev" target="_blank" rel="noopener" data-umami-event="project-link" data-umami-event-project="dns-live"><i class="ph ph-arrow-up-right" aria-hidden="true"></i>Try it</a>
-                <a class="key" href="https://dns.hetops.dev/spf-checker" target="_blank" rel="noopener" data-umami-event="project-link" data-umami-event-project="dns-spf-checker"><i class="ph ph-arrow-up-right" aria-hidden="true"></i>SPF checker</a>
-                <a class="key" href="https://github.com/Het101/hetops-dns" target="_blank" rel="noopener" data-umami-event="project-link" data-umami-event-project="dns-source"><i class="ph ph-github-logo" aria-hidden="true"></i>Source</a>
-              </div>
-            </div>
-          </article>
+  <section id="lab" data-deck="screen_lab" aria-labelledby="lab-h">
+    <h2 id="lab-h">Break my real Kubernetes lab</h2>
+    <p>Not a simulation. A real cluster on my server that anyone can break, and the layers that watch it, each one tested by attacking it.</p>
+    <dl class="rows" id="labLive" hidden><div data-k="state"><dt>Right now</dt><dd></dd></div><div data-k="budget"><dt>Error budget left this week</dt><dd></dd></div><div data-k="last"><dt>Last experiment</dt><dd></dd></div></dl>
+    <p class="keys"><a class="btn main" href="/lab/" data-umami-event="lab-open" data-umami-event-from="home-lab">Break it</a><a class="btn" href="https://github.com/Het101/hetops-k8s-lab" target="_blank" rel="noopener" data-umami-event="outbound" data-umami-event-target="lab-repo">The GitOps repo</a></p>
+    <h3>What is watching</h3>
+    <dl class="defs"><div><dt>GitOps</dt><dd>Argo CD makes git the only way in. Delete a deployment by hand and it is back from git within a minute.</dd></div><div><dt>SLO</dt><dd>99% of visits must succeed over any 7 days. When the error budget is spent, experiments freeze until it recovers.</dd></div><div><dt>mTLS</dt><dd>Linkerd encrypts every hop from the ingress to the database. Postgres accepts four named identities only.</dd></div><div><dt>Logs</dt><dd>Every request, from ingress to database, lands in Elasticsearch on one timeline.</dd></div><div><dt>Audit</dt><dd>The Kubernetes audit log records who did what. A shell opened in a pod raises an alert mapped to MITRE ATT&amp;CK.</dd></div><div><dt>Runtime</dt><dd>Falco watches system calls and reports what actually ran inside a container, down to the command.</dd></div><div><dt>Edge</dt><dd>CrowdSec spots scanners in the access logs, and their IP is blocked at Cloudflare&rsquo;s edge within two minutes.</dd></div><div><dt>Images</dt><dd>Every running image is scanned weekly. The first scan found 75 high and critical CVEs; today it finds none.</dd></div><div><dt>Changes</dt><dd>All of it lands in one feed. When an alert fires, the <a href="/lab/#lab-timeline">Change Timeline</a> lists the changes just before it.</dd></div></dl>
+  </section>
 
-          <article class="tool-item" id="radar" data-url="radar.hetops.dev" data-tag="npm · live" data-live-led>
-            <button class="tool-tab" type="button" role="tab" id="tab-radar" aria-selected="false" aria-controls="viewer" tabindex="-1"><img src="/assets/brand/radar-icon.webp" width="30" height="30" alt=""><span><b>Retirement Radar</b><small>old AWS versions, deadlines</small></span><i class="led" title="live"></i></button>
-            <div class="tool-body">
-              <p class="problem">AWS bills automatically for running old versions. EKS extended support alone is about $365 a month per cluster.</p>
-              <p>A read-only CLI that scans every region for EKS, RDS, ElastiCache, OpenSearch, MSK and Lambda versions at or near end of support, with the AWS source for every date.<span data-live-hide hidden> <span data-live="npmRadar"></span> npm installs last month.</span></p>
-              <p class="cmd"><code>npx retirement-radar scan</code></p>
-              <p>Or let it run for you: <a href="https://radar.hetops.dev" target="_blank" rel="noopener" data-umami-event="project-link" data-umami-event-project="radar-cloud">Radar Cloud</a> connects through a read-only role and scans every account on a schedule (weekly free, daily on paid), with email and Slack alerts and the monthly cost of each finding.</p>
-              <div class="tool-keys">
-                <a class="btn btn-gold" href="/work/retirement-radar/" data-umami-event="project-link" data-umami-event-project="case-retirement-radar"><i class="ph ph-arrow-right" aria-hidden="true"></i>Case study</a>
-                <a class="key" href="/work/radar-cloud/" data-umami-event="project-link" data-umami-event-project="case-radar-cloud"><i class="ph ph-arrow-right" aria-hidden="true"></i>Radar Cloud case</a>
-                <a class="key" href="https://github.com/Het101/retirement-radar" target="_blank" rel="noopener" data-umami-event="project-link" data-umami-event-project="radar-source"><i class="ph ph-github-logo" aria-hidden="true"></i>Source</a>
-                <a class="key" href="https://www.npmjs.com/package/retirement-radar" target="_blank" rel="noopener" data-umami-event="project-link" data-umami-event-project="radar-npm"><i class="ph ph-arrow-up-right" aria-hidden="true"></i>npm</a>
-              </div>
-            </div>
-          </article>
+  <section id="shipped" data-deck="screen_ship" aria-labelledby="shipped-h">
+    <h2 id="shipped-h">Shipping, most days</h2>
+    <ol class="log" id="log">
+      <li><time datetime="2026-12-21">21 Dec</time><div><b>Threadvault 0.15</b><span>copies chat into your own Postgres</span></div></li>
+      <li><time datetime="2026-10-31">31 Oct</time><div><b>Chaos API</b><span>15 ways to break my cluster</span><small>The service behind the lab is open source.</small></div></li>
+      <li><time datetime="2026-10-28">28 Oct</time><div><b>Outside watcher</b><span>a second server watches the first</span><small>In its own account, with alerts on Telegram.</small></div></li>
+      <li><time datetime="2026-10-25">25 Oct</time><div><b>Kubernetes 1.35</b><span>0 of 593 probes failed</span><small>Staging first, then the live cluster the same morning.</small></div></li>
+      <li><time datetime="2026-10-24">24 Oct</time><div><b>Change Timeline</b><span>what changed, and when</span><small>One feed of every deploy, scale, sync, experiment and alert.</small></div></li>
+      <li><time datetime="2026-10-07">7 Oct</time><div><b>Deadline Radar</b><span>renewals on the same radar as old versions</span><small>Certificates that will not renew, Savings Plans, Reserved Instances and domains.</small></div></li>
+      <li><time datetime="2026-10-07">7 Oct</time><div><b>Restore Drill 0.3</b><span>proves a backup restores</span><small>Alerts by Slack, Discord, webhook or email when a drill fails or recovers.</small></div></li>
+      <li><time datetime="2026-10-06">6 Oct</time><div><b>Radar Cloud</b><span>live at radar.hetops.dev</span><small>Scheduled scans through a read-only role.</small></div></li>
+      <li><time datetime="2026-10-05">5 Oct</time><div><b>SPF checker</b><span>counts lookups through nested includes</span><small>Public, on DNS Intelligence.</small></div></li>
+      <li><time datetime="2026-10-05">5 Oct</time><div><b>Security pass</b><span>62 open alerts to 0</span><small>Every dismissal written down.</small></div></li>
+      <li><time datetime="2026-10-04">4 Oct</time><div><b>Retirement Radar</b><span>first release on npm</span><small>Then a staged, provenance-signed release pipeline.</small></div></li>
+    </ol>
+    <h3>On GitHub</h3>
+    <dl class="rows"><div data-live-hide hidden><dt>Public repos</dt><dd data-live="repos"></dd></div><div data-live-hide hidden><dt>Pull requests</dt><dd data-live="prs"></dd></div><div data-live-hide hidden><dt>Contributions, 12 months</dt><dd data-live="contributions"></dd></div></dl>
+    <div class="heat" id="heatmap" role="img" aria-label="GitHub contributions over the last year"></div>
+    <p class="fine">Across github.com/Het101 and github.com/Hetu29.</p>
+  </section>
 
-          <article class="tool-item" id="restore-drill" data-url="drill.hetops.dev" data-tag="live" data-live-led>
-            <button class="tool-tab" type="button" role="tab" id="tab-restore-drill" aria-selected="false" aria-controls="viewer" tabindex="-1"><img src="/assets/brand/restoredrill-icon.webp" width="30" height="30" alt=""><span><b>Restore Drill</b><small>backups, restored and checked</small></span><i class="led" title="live"></i></button>
-            <div class="tool-body">
-              <p class="problem">A backup job that says "success" proves nothing. You only learn the file is empty, stale or corrupt on the day you need it.</p>
-              <p>Every six hours it pulls the newest offsite backup of each database, restores it into a throwaway copy (SQLite, or a PostgreSQL server it starts for the test), checks integrity, row counts and freshness, then destroys the copy. It alerts by Slack, Discord or email when a drill starts failing.</p>
-              <p>It drills the DNS Intelligence, Radar Cloud and Analytics databases today, and its evidence page is public.</p>
-              <div class="tool-keys">
-                <a class="btn btn-gold" href="/work/restore-drill/" data-umami-event="project-link" data-umami-event-project="case-restore-drill"><i class="ph ph-arrow-right" aria-hidden="true"></i>Case study</a>
-                <a class="key" href="https://drill.hetops.dev" target="_blank" rel="noopener" data-umami-event="project-link" data-umami-event-project="drill-live"><i class="ph ph-arrow-up-right" aria-hidden="true"></i>Live evidence</a>
-                <a class="key" href="https://github.com/Het101/restore-drill" target="_blank" rel="noopener" data-umami-event="project-link" data-umami-event-project="drill-source"><i class="ph ph-github-logo" aria-hidden="true"></i>Source</a>
-              </div>
-            </div>
-          </article>
+  <section id="notes" class="slim" data-deck="scratchpad" data-one="page" aria-labelledby="notes-h">
+    <h2 id="notes-h">How I think through a problem</h2>
+    <article id="note-1">
+      <h3>Why do pods skip the tunnel?</h3>
+      <p>Linking my servers over Tailscale made replies from pods vanish. A packet capture showed them leaving by the public network card instead of the tunnel.</p><p>Calico and Tailscale both used the same packet mark, so routing picked the wrong table.</p>
+      <p class="good">Give Calico its own mark range, on every server, with a test that fails if the two ever overlap again.</p>
+    </article>
+    <article id="note-2">
+      <h3>7,022 messages, wrong name</h3>
+      <p>After a chat migration, reading worked but every reply failed with 403, and the authors were wrong.</p><p>Two bugs, not one. The copy can only send as itself, and nobody had been added back to the chats.</p>
+      <p class="good">The old export still had each real sender, so nobody lost a message. The repair became Threadvault.</p>
+    </article>
+    <article id="note-3">
+      <h3>Is the backup any good?</h3>
+      <p>"Job succeeded" only proves the job ran. The file could be empty, or weeks old.</p><p>The only proof is a restore.</p>
+      <p class="good">Find the newest, restore it, prove it, destroy the copy. Every six hours, and never near the live database.</p>
+    </article>
+    <article id="note-4">
+      <h3>1.32 to 1.35, and nobody notices</h3>
+      <p>Kubernetes only moves one version at a time, and live sites share the server.</p><p>Each step runs in CI first, then on staging, then for real. If staging fails, stop.</p>
+      <p class="good">0 of 593 checks failed during the upgrade.</p>
+    </article>
+    <article id="note-5">
+      <h3>Who watches the watcher?</h3>
+      <p>If the server dies, its alarm dies with it.</p><p>A second server, in another account, checks every site. Each one shouts when the other goes quiet for five minutes.</p>
+      <p class="good">Tested by switching each side off.</p>
+    </article>
+    <article id="note-6">
+      <h3>Why does this SPF fail?</h3>
+      <p>It looks like 3 lookups. It is 14: the includes hide the rest.</p><p>Over 10, every receiver rejects the record.</p>
+      <p class="good">Count them the way mail servers do, through every include. That is DNS Intelligence.</p>
+    </article>
+    <article id="note-7">
+      <h3>Delete it all. Does it come back?</h3>
+      <p>I wiped the lab and it never returned: the database step ran first and waited for secrets that did not exist yet.</p><p>Rebuild order matters: guardrails, secrets, database changes, then the app.</p>
+      <p class="good">Now the whole namespace heals itself in 115 seconds.</p>
+    </article>
+    <article id="note-8">
+      <h3>How broken is too broken?</h3>
+      <p>Anyone can break the lab, so it needs a limit.</p><p>99% of visits must work over 7 days. That leaves about 100 minutes a week to spend on experiments.</p>
+      <p class="good">When the budget is spent, nothing more can be broken until it recovers.</p>
+    </article>
+    <article id="note-9">
+      <h3>Can a customer trick my scanner?</h3>
+      <p>"Please scan this account", which is not theirs.</p><p>One secret per customer, made by me and checked by AWS. The browser never sets it.</p>
+      <p class="good">And the role can only read: 11 actions, all Describe or List.</p>
+    </article>
+    <article id="note-10">
+      <h3>Your problem goes here</h3>
+      <p>What is breaking?</p>
+      <p class="good">The next page is empty. <a href="mailto:patel.x.het@gmail.com" data-umami-event="email-click" data-umami-event-from="notes">patel.x.het@gmail.com</a></p>
+    </article>
+  </section>
 
-          <article class="tool-item" id="tallybank" data-url="tallybank · private" data-tag="private">
-            <button class="tool-tab" type="button" role="tab" id="tab-tallybank" aria-selected="false" aria-controls="viewer" tabindex="-1"><img src="/assets/brand/tallybank-icon.svg" width="30" height="30" alt=""><span><b>Tallybank</b><small>bank statements to Tally</small></span><i class="chip-k">private</i></button>
-            <div class="tool-body">
-              <p class="problem">A guessed ledger misstates the books, and the error surfaces months later inside Tally.</p>
-              <p>Turns HDFC bank statements into Tally ERP 9 vouchers for five family books. Every run must tie to the bank's own totals, and it never guesses. Private; Python and FastAPI.</p>
-            </div>
-          </article>
-        </div>
+  <section id="failed" class="slim" data-deck="waste-1" data-one="paper" aria-labelledby="failed-h">
+    <h2 id="failed-h">Six ideas that ended up on the floor</h2>
+    <article id="failed-1" data-deck="waste-1">
+      <h3>Give it a bit more CPU</h3>
+      <p>The lab was slowed down half the time. Going from 50m to 100m only took that to 29%.</p>
+      <h4 class="bad">Why it failed</h4><p>It barely uses CPU on average, but it needs a short burst, and a small limit cuts the burst off.</p>
+      <h4 class="good">What worked</h4><p>Size the limit for the burst, not the average: 300m.</p>
+    </article>
+    <article id="failed-2" data-deck="waste-2">
+      <h3>403? It must be the login</h3>
+      <p>Token? Expired? Scope? Clock? It was the first place we looked, and it was wrong.</p>
+      <h4 class="bad">Why it failed</h4><p>The copy never added people back to their chats, and only members can post.</p>
+      <h4 class="good">What worked</h4><p>Add everyone back, then read it back and compare.</p>
+    </article>
+    <article id="failed-3" data-deck="waste-3">
+      <h3>Run the database step before everything</h3>
+      <p>It sounds safe, and it worked every day on a running cluster.</p>
+      <h4 class="bad">Why it failed</h4><p>After a full wipe it waited for a secret, and the secret waited for it. A deadlock you only see on a cold start.</p>
+      <h4 class="good">What worked</h4><p>Guardrails, secrets, database, app. Then delete it all again to prove it.</p>
+    </article>
+    <article id="failed-4" data-deck="waste-4">
+      <h3>Staging passed, ship it</h3>
+      <p>The real one crash-looped, twice.</p>
+      <h4 class="bad">Why it failed</h4><p>Staging had started clean. The real one had 11 days of old config on its disk.</p>
+      <h4 class="good">What worked</h4><p>Rehearse on old state, not on a fresh install.</p>
+    </article>
+    <article id="failed-5" data-deck="waste-5">
+      <h3>Read the reply, then check it</h3>
+      <p>The reply was a web page saying 502.</p>
+      <h4 class="bad">Why it failed</h4><p>Reading it as data crashed the job and hid the real error.</p>
+      <h4 class="good">What worked</h4><p>Check the status first. It is on a sticky note now.</p>
+    </article>
+    <article id="failed-6" data-deck="waste-6">
+      <h3>Rehearsed it once, go live</h3>
+      <p>The Kubernetes 1.31 to 1.32 upgrade stopped halfway and rolled back, safely.</p>
+      <h4 class="bad">Why it failed</h4><p>My rehearsal had only covered a clean start.</p>
+      <h4 class="good">What worked</h4><p>Build that exact half-upgraded state on a throwaway cluster, get past it there, then go again.</p>
+    </article>
+  </section>
 
-        <div class="viewer" id="viewer" role="tabpanel" aria-labelledby="tab-story">
-          <div class="vwin">
-            <div class="vbar"><span class="vdots" aria-hidden="true"><i></i><i></i><i></i></span><span class="vurl"><i class="led"></i><span id="vUrl">npx threadvault doctor</span></span><span class="chip-k" id="vTag">npm</span></div>
-            <div class="vglass" id="vGlass">
-              <figure class="vshot term on"><img src="/assets/img/doctor-output.webp" width="1400" height="806" loading="lazy" alt="Threadvault doctor output in a terminal: the checks it runs on a chat export before a migration."></figure>
-              <figure class="vshot"><img src="/assets/img/shots/dns-report.webp" width="1800" height="1125" loading="lazy" alt="DNS Intelligence report for github.com: health score 87, grade A, with DNS records, certificate, email security and blacklist status."></figure>
-              <figure class="vshot"><img src="/assets/img/radar-cloud-console.webp" width="1600" height="1033" loading="lazy" alt="Radar Cloud dashboard: an account's monthly extended-support bill on the left, the deadline radar in the centre with resources plotted by region and days to end of support, and the selected finding with the next deadline on the right."></figure>
-              <figure class="vshot"><img src="/assets/img/shots/restore-drill.webp" width="1800" height="1125" loading="lazy" alt="Restore Drill evidence page: 3 of 3 backups restored, a verified stamp, and the four steps of the last drill: find, restore, prove, destroy."></figure>
-              <div class="vshot vrule">
-                <div class="rule" aria-label="How Tallybank decides a ledger">
-                  <p class="rule-title">The candidate-set rule</p>
-                  <div class="rule-row"><span class="rule-k">1 ledger fits</span><i class="rule-wire"></i><span class="rule-v ok">post it</span></div>
-                  <div class="rule-row"><span class="rule-k">0 fit</span><i class="rule-wire"></i><span class="rule-v">default or Suspense</span></div>
-                  <div class="rule-row"><span class="rule-k">2 or more fit</span><i class="rule-wire"></i><span class="rule-v err">block the whole run</span></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="vthumbs" aria-hidden="true">
-            <button type="button" tabindex="-1" class="on"><img src="/assets/img/doctor-output.webp" alt="" loading="lazy"><span>Threadvault</span></button>
-            <button type="button" tabindex="-1"><img src="/assets/img/shots/dns-report.webp" alt="" loading="lazy"><span>DNS</span></button>
-            <button type="button" tabindex="-1"><img src="/assets/img/radar-cloud-console.webp" alt="" loading="lazy"><span>Radar</span></button>
-            <button type="button" tabindex="-1"><img src="/assets/img/shots/restore-drill.webp" alt="" loading="lazy"><span>Drill</span></button>
-            <button type="button" tabindex="-1" class="vt-rule"><img src="/assets/brand/tallybank-icon.svg" alt="" loading="lazy"><span>Tallybank</span></button>
-          </div>
-        </div>
-      </div>
-    </section>
+  <section id="writing" class="slim" data-deck="note_2" aria-labelledby="writing-h">
+    <h2 id="writing-h">Longer than a sticky note</h2>
+    <article><h3><a href="/writing/aws-extended-support/" data-umami-event="writing-click" data-umami-event-post="aws-extended-support">Your old AWS versions are now a line on your bill</a></h3><p>Find them before they cost you. 2026.</p></article>
+    <article><h3><a href="/writing/acs-chat-migration/" data-umami-event="writing-click" data-umami-event-post="acs-postmortem">What went wrong moving 7,200 chat threads</a></h3><p>And how we got the history back. A post-mortem, 2026.</p></article>
+    <article><h3><a href="https://medium.com/@het101/scaling-kubernetes-at-enterprise-scale-c3a3c9256671" target="_blank" rel="noopener" data-umami-event="writing-click" data-umami-event-post="scaling-kubernetes">Scaling Kubernetes at enterprise scale</a></h3><p>Autoscaling across clouds, with zero-downtime rollouts. Medium, 2024.</p></article>
+    <p class="keys"><a class="btn main" href="/writing/">All writing</a></p>
+  </section>
 
-    <!-- Live check -->
-    <section class="check wrap" id="check" data-section="check">
-      <div class="check-grid">
-        <div class="check-copy">
-          <h2>Point it at your domain</h2>
-          <p class="sub">This runs the real DNS Intelligence API: SPF lookups counted through every include, the DMARC policy, and how long the certificate has left.</p>
-          <form class="check-form" id="checkForm" novalidate>
-            <label for="checkInput">Domain</label>
-            <div class="check-row">
-              <input id="checkInput" name="domain" inputmode="url" autocomplete="off" spellcheck="false" placeholder="yourcompany.com" aria-describedby="checkHelp checkErr">
-              <button class="btn btn-gold" id="checkGo" type="submit"><i class="ph ph-eye" aria-hidden="true"></i>Check</button>
-            </div>
-            <p class="check-help" id="checkHelp">Public DNS and TLS only. Nothing is stored.</p>
-            <p class="check-err" id="checkErr" role="alert" hidden></p>
-          </form>
-          <div class="check-try"><span>Try</span>
-            <button type="button" data-try="github.com">github.com</button>
-            <button type="button" data-try="stripe.com">stripe.com</button>
-            <button type="button" data-try="hetops.dev">hetops.dev</button>
-          </div>
-        </div>
-        <div class="check-panel" id="checkPanel" aria-live="polite">
-          <div class="check-state check-empty" data-state="empty">
-            <span class="scope" aria-hidden="true"><i></i></span>
-            <p>SPF, DMARC and certificate results appear here.</p>
-          </div>
-          <div class="check-state check-loading" data-state="loading" hidden>
-            <span class="scope scanning" aria-hidden="true"><i></i></span>
-            <p>Looking at the domain…</p>
-          </div>
-          <div class="check-state check-result" data-state="result" hidden>
-            <p class="check-domain" id="checkDomain"></p>
-            <div class="tiles">
-              <div class="tile" id="tileSpf"><span class="tile-k">SPF lookups</span><span class="tile-v"></span><span class="tile-n"></span><span class="tile-bar"><i></i></span></div>
-              <div class="tile" id="tileDmarc"><span class="tile-k">DMARC policy</span><span class="tile-v"></span><span class="tile-n"></span></div>
-              <div class="tile" id="tileTls"><span class="tile-k">Certificate</span><span class="tile-v"></span><span class="tile-n"></span></div>
-            </div>
-            <a class="check-full" id="checkFull" href="https://dns.hetops.dev" target="_blank" rel="noopener" data-umami-event="project-link" data-umami-event-project="check-full-report">Full report: 26 checks <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
-          </div>
-        </div>
-      </div>
-    </section>
+  <section id="how-its-wired" data-deck="servers" aria-labelledby="wired-h">
+    <h2 id="wired-h">Three servers, and all of them are code</h2>
+    <ol class="path">
+      <li><b>You</b> <span>arrive over HTTPS, through Cloudflare</span></li>
+      <li><b>The live server</b> <span>one Oracle Cloud machine runs every site and the Kubernetes lab</span></li>
+      <li><b>Cloudflare R2</b> <span>keeps an offsite copy of every database, daily</span></li>
+      <li><b>Restore Drill</b> <span>brings those copies back with a read-only key, every six hours</span></li>
+      <li><b>Staging</b> <span>a second machine: every server change and Kubernetes upgrade lands here first</span></li>
+      <li><b>Ops</b> <span>a third, in its own account, watches the first from outside</span></li>
+    </ol>
+    <p>Every change rebuilds a server from a blank machine first, and the whole fleet is checked against git every night.</p>
+    <p class="keys"><a class="btn main" href="/lab/">See it running</a></p>
+  </section>
 
-    <!-- The estate: the production I run myself, live -->
-    <section class="estate wrap" id="live" data-section="estate" aria-labelledby="estate-h">
-      <header class="head">
-        <h2 id="estate-h">Production I run myself</h2>
-        <p class="sub">Six services on one server I pay for, held to the bar I keep at work: watched from outside, backed up offsite, and every backup restored and checked every six hours. The numbers below are live.</p>
-      </header>
-      <div class="estate-board" id="estate">
-        <div class="tier">
-          <p class="tier-k"><b>01</b>Watched</p>
-          <div class="watchers">
-            <a class="watcher" href="https://status.hetops.dev" target="_blank" rel="noopener" data-umami-event="outbound" data-umami-event-target="estate-status">
-              <img src="/assets/brand/status-icon.webp" width="40" height="40" alt="">
-              <span><b>Status</b><small>Probes every service from outside, every 60 seconds</small></span>
-            </a>
-            <span class="watch-link" aria-hidden="true"><i></i>watched by</span>
-            <div class="watcher">
-              <span class="watcher-ic"><i class="ph ph-terminal-window" aria-hidden="true"></i></span>
-              <span><b>Watchdog</b><small>GitHub Actions checks Status itself every 10 minutes</small></span>
-            </div>
-          </div>
-        </div>
-        <div class="tier">
-          <p class="tier-k"><b>02</b>Serving <span class="tier-n" id="estUp"></span></p>
-          <ul class="svcs">
-            <li class="svc" data-svc="hetops.dev"><i class="led"></i><b>hetops.dev</b><span data-ms>&nbsp;</span></li>
-            <li class="svc" data-svc="DNS Intelligence"><i class="led"></i><b>DNS Intelligence</b><span data-ms>&nbsp;</span><em>restore-tested</em></li>
-            <li class="svc" data-svc="Radar Cloud"><i class="led"></i><b>Radar Cloud</b><span data-ms>&nbsp;</span><em>restore-tested</em></li>
-            <li class="svc" data-svc="Dev Toolkit"><i class="led"></i><b>Dev Toolkit</b><span data-ms>&nbsp;</span></li>
-            <li class="svc" data-svc="Status"><i class="led"></i><b>Status</b><span data-ms>&nbsp;</span></li>
-            <li class="svc" data-svc="Analytics"><i class="led"></i><b>Analytics</b><span data-ms>&nbsp;</span><em>restore-tested</em></li>
-          </ul>
-        </div>
-        <div class="tier">
-          <p class="tier-k"><b>03</b>Restored</p>
-          <ol class="drills">
-            <li class="drill" data-drill="DNS Intelligence"><header><b>DNS Intelligence</b><span>SQLite</span><i class="stamp" data-k="stamp"></i></header>
-              <dl><div><dt>Backup age</dt><dd data-k="age">&nbsp;</dd></div><div><dt>Restored in</dt><dd data-k="restore">&nbsp;</dd></div><div><dt>Checks</dt><dd data-k="checks">&nbsp;</dd></div></dl>
-              <p data-k="when">Waiting for the drill</p></li>
-            <li class="drill" data-drill="Radar Cloud"><header><b>Radar Cloud</b><span>SQLite</span><i class="stamp" data-k="stamp"></i></header>
-              <dl><div><dt>Backup age</dt><dd data-k="age">&nbsp;</dd></div><div><dt>Restored in</dt><dd data-k="restore">&nbsp;</dd></div><div><dt>Checks</dt><dd data-k="checks">&nbsp;</dd></div></dl>
-              <p data-k="when">Waiting for the drill</p></li>
-            <li class="drill" data-drill="Analytics (Umami)"><header><b>Analytics</b><span>PostgreSQL</span><i class="stamp" data-k="stamp"></i></header>
-              <dl><div><dt>Backup age</dt><dd data-k="age">&nbsp;</dd></div><div><dt>Restored in</dt><dd data-k="restore">&nbsp;</dd></div><div><dt>Checks</dt><dd data-k="checks">&nbsp;</dd></div></dl>
-              <p data-k="when">Waiting for the drill</p></li>
-          </ol>
-        </div>
-        <p class="estate-foot"><span id="estAt">Live from the HetOps watch and Restore Drill APIs.</span>
-          <a href="https://drill.hetops.dev" target="_blank" rel="noopener" data-umami-event="outbound" data-umami-event-target="estate-drill">Drill evidence <i class="ph ph-arrow-up-right"></i></a>
-          <a href="https://status.hetops.dev" target="_blank" rel="noopener" data-umami-event="outbound" data-umami-event-target="estate-status-foot">Status page <i class="ph ph-arrow-up-right"></i></a></p>
-      </div>
-      <div class="wiring" aria-labelledby="wiring-h">
-        <h3 id="wiring-h">How it's wired</h3>
-        <div class="wire-grid">
-          <div class="wnode w-visit"><b>Visitors</b><small>HTTPS to *.hetops.dev</small></div>
-          <div class="wnode w-dns"><b>Cloudflare DNS</b><small>every hostname points at one server</small></div>
-          <div class="wlink w-a1" aria-hidden="true"><i></i><span>HTTPS</span></div>
-          <div class="wbox w-host">
-            <p class="wbox-k">One Oracle Cloud VM · Coolify · TLS at the proxy</p>
-            <ul>
-              <li data-svc="hetops.dev"><i class="led"></i>hetops.dev</li>
-              <li data-svc="DNS Intelligence"><i class="led"></i>DNS Intelligence<small>SQLite</small></li>
-              <li data-svc="Radar Cloud"><i class="led"></i>Radar Cloud<small>SQLite</small></li>
-              <li data-svc="Dev Toolkit"><i class="led"></i>Dev Toolkit</li>
-              <li data-svc="Analytics"><i class="led"></i>Analytics<small>Umami + PostgreSQL</small></li>
-              <li data-svc="Status"><i class="led"></i>Status<small>Uptime Kuma, every 60 s</small></li>
-              <li class="w-drill"><i class="led"></i>Restore Drill<small>restores every 6 h</small></li>
-            </ul>
-          </div>
-          <div class="wlink w-a2" aria-hidden="true"><i></i><span>backups, daily</span></div>
-          <div class="wlink w-a3 back" aria-hidden="true"><i></i><span>read-only restore</span></div>
-          <div class="wnode w-r2"><b>Cloudflare R2</b><small>offsite copies of every database</small></div>
-          <div class="wlink w-a4 back" aria-hidden="true"><i></i><span>deploy · watchdog</span></div>
-          <div class="wnode w-gh"><b>GitHub</b><small>CI on every PR; Actions checks Status every 10 min from outside</small></div>
-          <div class="wnode w-stage"><b>Staging VM</b><small>a second Oracle VM: every server change lands here first (Ansible)</small></div>
-          <div class="wlink w-a5" aria-hidden="true"><i></i><span>then live</span></div>
-        </div>
-        <p class="sr">Visitors reach every HetOps hostname over HTTPS through Cloudflare DNS, all on one Oracle Cloud VM run by Coolify. Each database is backed up daily to Cloudflare R2, Restore Drill restores those backups with a read-only key every six hours, Uptime Kuma probes every service every minute, and a GitHub Actions watchdog checks the status page every ten minutes from outside. A second Oracle VM is staging: Ansible applies every server change and Kubernetes upgrade there first, and only then to the live server.</p>
-      </div>
-    </section>
+  <section id="how-i-ship" data-deck="keyboard" aria-labelledby="ship-h">
+    <h2 id="ship-h">Nothing reaches main until five things agree</h2>
+    <ol class="path">
+      <li><b>Test</b> <span>Node 20, 22 and 24, plus a real run of the built package</span></li>
+      <li><b>Hygiene</b> <span>workflow audit, secret scan, signed commits</span></li>
+      <li><b>Analyze</b> <span>CodeQL security and quality queries</span></li>
+      <li><b>Stage</b> <span>published from CI with provenance, but not live yet</span></li>
+      <li><b>Approve</b> <span>a human, with a second factor</span></li>
+    </ol>
+    <h3>Careful by default</h3>
+    <p>Dependabot waits 7 days before proposing a release, every Action is pinned to a commit, and releases need no stored token. Where a tool only has to read, tests make sure it can only read.</p>
+    <p class="keys"><a class="btn main" href="https://github.com/Het101/retirement-radar/blob/main/SECURITY.md" target="_blank" rel="noopener" data-umami-event="outbound" data-umami-event-target="security-md">Read a SECURITY.md</a></p>
+  </section>
 
-    <!-- How I ship: the release ring -->
-    <section class="ship wrap" id="how-i-ship" data-section="how-i-ship">
-      <header class="head">
-        <h2>How I ship</h2>
-        <p class="sub">The same bar for side projects as for production. Nothing reaches main until the ring closes, and nothing reaches npm until I approve it with 2FA.</p>
-      </header>
-      <div class="ship-grid">
-        <div class="ring" aria-hidden="true">
-          <svg viewBox="0 0 400 400"><circle class="ring-track" cx="200" cy="200" r="170"/><circle class="ring-prog" id="ringProg" cx="200" cy="200" r="170" pathLength="100"/></svg>
-          <span class="ring-core">main</span>
-        </div>
-        <ol class="pipe" id="pipe" aria-label="Release pipeline">
-          <li data-s="ok"><b>test</b><span>Node 20, 22 and 24, plus a real run of the built artifact</span></li>
-          <li data-s="ok"><b>hygiene</b><span>workflow audit, secret scan, signed and conventional commits</span></li>
-          <li data-s="ok"><b>analyze</b><span>CodeQL security and quality queries</span></li>
-          <li data-s="ok"><b>stage</b><span>npm publish staged from CI, with provenance</span></li>
-          <li data-s="ok"><b>approve</b><span>a human, with a second factor</span></li>
-        </ol>
-      </div>
-      <div class="ship-notes">
-        <div><h3>Signed, protected main</h3><p>Signed commits, linear history, required checks and no force-push on every repository.</p>
-          <ul class="commits">
-            <li><i class="ph ph-seal-check" role="img" aria-label="Signed"></i>feat(spf): count DNS lookups through nested includes</li>
-            <li><i class="ph ph-seal-check" role="img" aria-label="Signed"></i>fix(security): block IPv4-mapped IPv6 in every written form</li>
-            <li><i class="ph ph-seal-check" role="img" aria-label="Signed"></i>fix(auth): never build sign-in links from request headers</li>
-          </ul>
-        </div>
-        <div><h3>Careful dependencies</h3><p>Dependabot waits 7 days before proposing a release, every Action is pinned to a commit, and new dependencies are reviewed for advisories and licences.</p></div>
-        <div><h3>Least privilege</h3><p>Read-only by design where possible, enforced by tests. Credentials hashed at rest. Releases need no stored token.</p>
-          <a class="more" href="https://github.com/Het101/retirement-radar/blob/main/SECURITY.md" target="_blank" rel="noopener" data-umami-event="outbound" data-umami-event-target="security-md">Read a SECURITY.md <i class="ph ph-arrow-up-right"></i></a></div>
-      </div>
-    </section>
+  <section id="watchdog" class="slim" data-deck="watchdog" aria-labelledby="dog-h">
+    <h2 id="dog-h">Who watches the watcher?</h2>
+    <p>My alarms run on the same server as my sites, so if it dies, so do they.</p>
+    <p>A second server, in another account, checks every public site each minute. The two also watch each other: if either goes quiet for five minutes, the other one barks.</p>
+    <p class="good">Tested by switching each side off.</p>
+    <p class="keys"><a class="btn main" href="https://status.hetops.dev" target="_blank" rel="noopener" data-umami-event="outbound" data-umami-event-target="status-dog">Status page</a><a class="btn" href="#note-5">The sketch</a></p>
+  </section>
 
-    <!-- The real Kubernetes lab: defence in depth drawn as an iris, live numbers from the cluster -->
-    <section class="home-lab wrap" id="lab" data-section="lab" aria-labelledby="lab-h">
-      <header class="head">
-        <h2 id="lab-h">Break my real Kubernetes lab</h2>
-        <p class="sub">Not a simulation. A real cluster on my server that anyone can break, and the layers that watch it, each one tested by attacking it.</p>
-      </header>
-      <div class="hl-grid">
-        <figure class="hl-iris">
-          <svg viewBox="0 0 440 440" role="list" aria-label="Every request passes these layers, from the edge inwards">
-            <g class="hl-ring" data-layer="edge" tabindex="0" role="listitem" aria-label="Edge: Cloudflare · CrowdSec">
-              <circle cx="220" cy="220" r="200"/>
-              <text x="220" y="35" text-anchor="middle"><tspan class="hl-ring-k">Edge</tspan> Cloudflare · CrowdSec</text>
-            </g>
-            <g class="hl-ring" data-layer="ingress" tabindex="0" role="listitem" aria-label="Ingress: Gateway API (NGINX Gateway Fabric) · real IPs">
-              <circle cx="220" cy="220" r="164"/>
-              <text x="220" y="71" text-anchor="middle"><tspan class="hl-ring-k">Ingress</tspan> Gateway API · real IPs</text>
-            </g>
-            <g class="hl-ring" data-layer="mesh" tabindex="0" role="listitem" aria-label="Mesh: Linkerd mTLS">
-              <circle cx="220" cy="220" r="128"/>
-              <text x="220" y="107" text-anchor="middle"><tspan class="hl-ring-k">Mesh</tspan> Linkerd mTLS</text>
-            </g>
-            <g class="hl-ring" data-layer="runtime" tabindex="0" role="listitem" aria-label="Runtime: Falco · audit log">
-              <circle cx="220" cy="220" r="92"/>
-              <text x="220" y="143" text-anchor="middle"><tspan class="hl-ring-k">Runtime</tspan> Falco · audit log</text>
-            </g>
-            <g class="hl-ring" data-layer="data" tabindex="0" role="listitem" aria-label="Data: Postgres · 4 identities">
-              <circle cx="220" cy="220" r="58"/>
-              <text x="220" y="177" text-anchor="middle"><tspan class="hl-ring-k">Data</tspan> Postgres · 4 identities</text>
-            </g>
-            <circle class="hl-pupil" cx="220" cy="220" r="24"/>
-            <text class="hl-pupil-k" x="220" y="224" text-anchor="middle">request</text>
-          </svg>
-          <figcaption>Every request crosses these rings, from Cloudflare&rsquo;s edge to the database.</figcaption>
-        </figure>
-        <div class="hl-side">
-          <dl class="hl-live" hidden>
-            <div data-k="state"><dt>Right now</dt><dd></dd></div>
-            <div data-k="budget"><dt>Error budget left this week</dt><dd></dd></div>
-            <div data-k="last"><dt>Last experiment</dt><dd></dd></div>
-          </dl>
-          <div class="ctas">
-            <a class="btn btn-gold" href="/lab/" data-umami-event="lab-open" data-umami-event-from="home-lab"><i class="ph ph-skull" aria-hidden="true"></i>Break it</a>
-            <a class="btn btn-line" href="https://github.com/Het101/hetops-k8s-lab" target="_blank" rel="noopener" data-umami-event="outbound" data-umami-event-target="lab-repo">The GitOps repo<i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
-          </div>
-        </div>
-      </div>
-      <ul class="lab-watch-list hl-list">
-        <li><span class="lab-watch-k">GitOps</span><p>Argo CD makes git the only way in. Delete a deployment by hand and it is recreated from git within a minute.</p></li>
-        <li><span class="lab-watch-k">SLO</span><p>99% of visits must succeed over any 7 days. When the error budget is spent, experiments freeze until it recovers.</p></li>
-        <li data-layers="mesh data"><span class="lab-watch-k">mTLS</span><p>Linkerd encrypts every hop from the ingress to the database. Postgres accepts four named identities only: a pod that passed the network rules was still refused.</p></li>
-        <li data-layers="ingress"><span class="lab-watch-k">Logs</span><p>Every request, from ingress to database, lands in Elasticsearch on one timeline.</p></li>
-        <li data-layers="runtime"><span class="lab-watch-k">Audit</span><p>The Kubernetes audit log records who did what. A shell opened in a pod raises an alert mapped to MITRE ATT&amp;CK.</p></li>
-        <li data-layers="runtime"><span class="lab-watch-k">Runtime</span><p>Falco watches system calls on the node and reports what actually ran inside a container, down to the command.</p></li>
-        <li data-layers="edge"><span class="lab-watch-k">Edge</span><p>CrowdSec spots scanners in the access logs, and their IP is blocked at Cloudflare&rsquo;s edge within two minutes.</p></li>
-        <li><span class="lab-watch-k">Images</span><p>Every running image is scanned weekly. The first scan found 75 high and critical CVEs; today it finds none.</p></li>
-        <li class="hl-span"><span class="lab-watch-k">Changes</span><p>All of it lands in one feed: every deploy, scale, sync, experiment and alert. When an alert fires, the <a href="/lab/#lab-timeline">Change Timeline</a> lists the changes just before it; a killed pod shows up 0.2 seconds after the click.</p></li>
-      </ul>
-    </section>
+  <section id="resume" class="slim" data-deck="resume" aria-labelledby="resume-h">
+    <h2 id="resume-h">The two-page version of me</h2>
+    <p>DevOps engineer with 3+ years building and running production on Azure, AWS and Oracle Cloud.</p>
+    <p class="keys"><a class="btn main" href="/resume/">Read it</a><a class="btn" href="/Het_Patel_Resume.pdf" data-umami-event="resume-download" data-umami-event-from="folder" download>Download PDF</a></p>
+  </section>
 
-    <!-- Testimonials -->
-    <section class="words wrap" data-section="testimonials" aria-labelledby="words-h">
-      <h2 id="words-h">From people I've worked with</h2>
-      <div class="quotes">
-        <figure class="quote lead">
-          <blockquote>“What sets Het apart is their ability to accelerate deployments while simultaneously strengthening security measures.”</blockquote>
-          <figcaption><b>Yashvardhan Singh Nathawat</b> DevOps Engineer, Certa.ai</figcaption>
-        </figure>
-        <figure class="quote">
-          <blockquote>“Proactive and really intelligent about his approach to development and documentation.”</blockquote>
-          <figcaption><b>Dillon Omane</b> Senior Software Engineer, Verisk</figcaption>
-        </figure>
-        <figure class="quote">
-          <blockquote>“Het's communication and writing skills make him stand out from the crowd.”</blockquote>
-          <figcaption><b>Iliyas Maner</b> Lead Cloud Engineer, DataGrokr</figcaption>
-        </figure>
-      </div>
-      <a class="more" href="https://www.linkedin.com/in/het11/details/recommendations/" target="_blank" rel="noopener" data-umami-event="outbound" data-umami-event-target="linkedin-recommendations">All recommendations on LinkedIn <i class="ph ph-arrow-up-right"></i></a>
-    </section>
+  <section id="us" class="slim" data-deck="het" aria-labelledby="us-h">
+    <h2 id="us-h">The two of us</h2>
+    <p>That is me in the chair. My wife has the best seat on the desk, on top of the runbooks.</p>
+  </section>
 
-    <!-- Activity -->
-    <section class="activity wrap" data-section="activity" aria-labelledby="activity-h">
-      <div class="activity-head">
-        <h2 id="activity-h">Shipping, most days</h2>
-        <dl class="activity-stats">
-          <div data-live-hide hidden><dt>Public repos</dt><dd data-live="repos"></dd></div>
-          <div data-live-hide hidden><dt>Pull requests</dt><dd data-live="prs"></dd></div>
-          <div data-live-hide hidden><dt>Contributions, 12 months</dt><dd data-live="contributions"></dd></div>
-        </dl>
-      </div>
-      <div class="heatmap" id="heatmap" role="img" aria-label="GitHub contributions over the last year"><p class="heatmap-empty">Loading contributions…</p></div>
-      <p class="activity-note">Combined across github.com/Het101 and github.com/Hetu29.</p>
-      <div class="shipped">
-        <h3>Shipped recently</h3>
-        <ol class="shipped-list">
-          <li><time datetime="2026-10-07">7 Oct 2026</time><span class="shipped-tag radar">Radar Cloud</span><span>Deadline Radar: certificates that will not renew, Reserved Instances, Savings Plans and domains with auto-renew off now sit on the same radar as old versions.</span></li>
-          <li><time datetime="2026-10-07">7 Oct 2026</time><span class="shipped-tag radar">Radar Cloud</span><span>Dashboard rebuilt around the deadline radar: what each account costs, the radar centre stage, and every finding one click from its blip.</span></li>
-          <li><time datetime="2026-10-07">7 Oct 2026</time><span class="shipped-tag drill">Restore Drill</span><span>0.3.0: alerts by Slack, Discord, webhook or email when a drill fails, recovers, or stays broken. Results are <a href="#live">live on this page</a>.</span></li>
-          <li><time datetime="2026-10-07">7 Oct 2026</time><span class="shipped-tag drill">Restore Drill</span><span>0.2.0: PostgreSQL dumps restored into a throwaway server started inside the agent, no Docker socket needed.</span></li>
-          <li><time datetime="2026-10-07">7 Oct 2026</time><span class="shipped-tag drill">Restore Drill</span><span>Live at <a href="https://drill.hetops.dev" target="_blank" rel="noopener">drill.hetops.dev</a> and <a href="https://github.com/Het101/restore-drill" target="_blank" rel="noopener">open source</a>: every few hours the newest offsite backup of DNS Intelligence and Radar Cloud is restored into a throwaway copy and checked.</span></li>
-          <li><time datetime="2026-10-06">6 Oct 2026</time><span class="shipped-tag radar">Radar Cloud</span><span>Live at <a href="https://radar.hetops.dev" target="_blank" rel="noopener">radar.hetops.dev</a>: scheduled scans through a read-only IAM role, alerts by email and Slack, Free, Pro and Team plans.</span></li>
-          <li><time datetime="2026-10-05">5 Oct 2026</time><span class="shipped-tag radar">Retirement Radar</span><span>0.3.0: ElastiCache, OpenSearch and MSK; every date re-checked against AWS.</span></li>
-          <li><time datetime="2026-10-05">5 Oct 2026</time><span class="shipped-tag dns">DNS</span><span>SPF lookups counted through nested includes, a <a href="https://dns.hetops.dev/spf-checker" target="_blank" rel="noopener">public SPF checker</a>, and alerts when a domain crosses the limit.</span></li>
-          <li><time datetime="2026-10-05">5 Oct 2026</time><span class="shipped-tag dns">DNS</span><span>Security pass: 62 code-scanning alerts to 0, SSRF checks on every outbound hop, credentials hashed at rest.</span></li>
-          <li><time datetime="2026-10-04">4 Oct 2026</time><span class="shipped-tag dns">DNS</span><span>Paid Pro and Team plans: monitoring, alerts and automatic DMARC report collection.</span></li>
-          <li><time datetime="2026-10-04">4 Oct 2026</time><span class="shipped-tag radar">Retirement Radar</span><span>First release on npm, then a staged, provenance-signed release pipeline.</span></li>
-        </ol>
-      </div>
-    </section>
+  <section id="contact" class="slim" data-deck="coffee" aria-labelledby="contact-h">
+    <h2 id="contact-h">Got a production problem worth solving?</h2>
+    <p>Infrastructure, migrations, or a tool that should exist. I reply to every email.</p>
+    <p class="mail"><a id="contactEmail" href="mailto:patel.x.het@gmail.com" data-umami-event="email-click" data-umami-event-from="contact">patel.x.het@gmail.com</a></p>
+    <p class="keys"><a class="btn main" href="mailto:patel.x.het@gmail.com" data-umami-event="email-click" data-umami-event-from="contact">Email me</a><button class="btn" type="button" data-copy="patel.x.het@gmail.com" data-umami-event="email-copy">Copy address</button></p>
+    <p class="keys"><a class="btn" href="https://www.linkedin.com/in/het11/" target="_blank" rel="noopener" data-umami-event="outbound" data-umami-event-target="linkedin">LinkedIn</a><a class="btn" href="https://github.com/Het101" target="_blank" rel="noopener" data-umami-event="outbound" data-umami-event-target="github">GitHub</a><a class="btn" href="https://medium.com/@het101" target="_blank" rel="noopener" data-umami-event="outbound" data-umami-event-target="medium">Medium</a></p>
+  </section>
 
-    <!-- Writing -->
-    <section id="writing" class="writing wrap" data-section="writing">
-      <h2>Writing</h2>
-      <ul class="posts">
-        <li><a href="/writing/aws-extended-support/" data-umami-event="writing-click" data-umami-event-post="aws-extended-support">
-          <span class="post-meta">2026 · AWS, FinOps</span><span class="post-title">Your old AWS versions are now a line on your bill: find them before they cost you</span><i class="ph ph-arrow-right" aria-hidden="true"></i></a></li>
-        <li><a href="/writing/acs-chat-migration/" data-umami-event="writing-click" data-umami-event-post="acs-postmortem">
-          <span class="post-meta">2026 · Post-mortem</span><span class="post-title">What went wrong moving 7,200 chat threads, and how we got the history back</span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a></li>
-        <li><a href="https://medium.com/@het101/scaling-kubernetes-at-enterprise-scale-c3a3c9256671" target="_blank" rel="noopener" data-umami-event="writing-click" data-umami-event-post="scaling-kubernetes">
-          <span class="post-meta">Apr 2024 · Medium</span><span class="post-title">Scaling Kubernetes at enterprise scale: HPA/VPA tuning, multi-cloud autoscaling and zero-downtime rollouts</span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a></li>
-      </ul>
-      <a class="more" href="/writing/">All writing <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
-    </section>
-
-    <!-- Contact: the eye closes at the end -->
-    <section id="contact" class="contact wrap" data-section="contact">
-      <svg class="mini-eye" id="miniEye" viewBox="0 0 240 96" aria-hidden="true"><defs><clipPath id="miniClip"><path id="miniClipPath"/></clipPath></defs><g clip-path="url(#miniClip)"><circle class="mini-iris" cx="120" cy="48" r="34"/><circle class="mini-pupil" id="miniPupil" cx="120" cy="48" r="13"/></g><path class="mini-lid" id="miniUp"/><path class="mini-lid low" id="miniLow"/></svg>
-      <h2>Got a production problem worth solving?</h2>
-      <p>Infrastructure, migrations, or a tool that should exist. I reply to every email.</p>
-      <div class="copybox">
-        <span class="addr">patel.x.het@gmail.com</span>
-        <button class="key" type="button" data-copy="patel.x.het@gmail.com" data-umami-event="email-copy"><i class="ph ph-copy" aria-hidden="true"></i>Copy</button>
-        <a class="btn btn-gold" id="contactEmail" href="mailto:patel.x.het@gmail.com" data-umami-event="email-click" data-umami-event-from="contact"><i class="ph ph-envelope-simple" aria-hidden="true"></i>Email me</a>
-      </div>
-      <div class="social">
-        <a class="key" href="https://www.linkedin.com/in/het11/" target="_blank" rel="noopener" data-umami-event="outbound" data-umami-event-target="linkedin"><i class="ph ph-linkedin-logo" aria-hidden="true"></i>LinkedIn</a>
-        <a class="key" href="https://github.com/Het101" target="_blank" rel="noopener" data-umami-event="outbound" data-umami-event-target="github"><i class="ph ph-github-logo" aria-hidden="true"></i>GitHub</a>
-        <a class="key" href="https://medium.com/@het101" target="_blank" rel="noopener" data-umami-event="outbound" data-umami-event-target="medium"><i class="ph ph-pen-nib" aria-hidden="true"></i>Medium</a>
-        <a class="key" href="/Het_Patel_Resume.pdf" target="_blank" rel="noopener" data-umami-event="resume-download" data-umami-event-from="contact"><i class="ph ph-file-text" aria-hidden="true"></i>Résumé</a>
-      </div>
-    </section>
   </main>
 
-  <footer class="footer wrap">
-    <div class="foot-top">
-      <div class="foot-brand">
-        <span class="brand"><svg class="brand-mark" aria-hidden="true" viewBox="10 22 80 56"><rect x="10" y="22" width="24" height="56" rx="5"/><rect x="66" y="22" width="24" height="56" rx="5"/><rect x="33" y="46" width="34" height="8"/><circle cx="50" cy="50" r="11"/></svg><span>HetOps</span></span>
-        <p>Het Patel, DevOps engineer in Mumbai. I turn production incidents into tools.</p>
-        <a class="watch-pill" href="https://status.hetops.dev" target="_blank" rel="noopener" data-watch hidden data-umami-event="outbound" data-umami-event-target="status-footer"><i></i><span></span></a>
-      </div>
-      <nav aria-label="Products">
-        <h2>Products</h2>
-        <a href="https://dns.hetops.dev" target="_blank" rel="noopener">DNS Intelligence</a>
-        <a href="https://radar.hetops.dev" target="_blank" rel="noopener">Radar Cloud</a>
-        <a href="https://drill.hetops.dev" target="_blank" rel="noopener">Restore Drill</a>
-        <a href="https://status.hetops.dev" target="_blank" rel="noopener">Status</a>
-        <a href="https://tools.hetops.dev" target="_blank" rel="noopener">Dev Toolkit</a>
-        <a href="https://www.npmjs.com/package/threadvault" target="_blank" rel="noopener">Threadvault on npm</a>
-        <a href="https://www.npmjs.com/package/retirement-radar" target="_blank" rel="noopener">Retirement Radar on npm</a>
-      </nav>
-      <nav aria-label="Case studies">
-        <h2>Case studies</h2>
-        <a href="/work/threadvault/">Threadvault</a>
-        <a href="/work/dns-intelligence/">DNS Intelligence</a>
-        <a href="/work/retirement-radar/">Retirement Radar</a>
-        <a href="/work/radar-cloud/">Radar Cloud</a>
-        <a href="/work/restore-drill/">Restore Drill</a>
-        <a href="/writing/">Writing</a>
-      </nav>
-      <nav aria-label="Elsewhere">
-        <h2>Elsewhere</h2>
-        <a href="https://github.com/Het101" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/het11/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://medium.com/@het101" target="_blank" rel="noopener">Medium</a>
-        <a href="/Het_Patel_Resume.pdf" target="_blank" rel="noopener" data-umami-event="resume-download" data-umami-event-from="footer">Résumé (PDF)</a>
-        <a href="mailto:patel.x.het@gmail.com" data-umami-event="email-click" data-umami-event-from="footer">patel.x.het@gmail.com</a>
-      </nav>
-    </div>
-    <div class="foot-bottom">
-      <span>© 2026 Het Patel</span>
-      <span>Hand-written HTML, CSS and JavaScript, served by nginx from the server in the diagram above.</span>
-    </div>
+  <footer class="foot">
+    <p>© 2026 Het Patel. Hand-made in Blender and plain JavaScript, on a server I run myself.</p>
+    <button class="btn btn-gold" id="deckOn" type="button" hidden>Back to the desk</button>
   </footer>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="/app.js" defer></script>
-  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
-  <script type="module" src="/eye3d.js"></script>
-  <script type="module" src="/home-lab.js"></script>
-  <nav class="dock" aria-label="Quick links"><a href="#work">Work</a><a href="/lab/">Lab</a><a href="#lab">Live</a><a class="dock-mail" href="mailto:patel.x.het@gmail.com" data-umami-event="email-click" data-umami-event-from="dock">Email</a></nav>
 </body>
 </html>
