@@ -6,5 +6,5 @@ THESIS: Step into the HQ where Het runs everything. A clay desk at night, free t
 FIRST VIEWPORT: The desk fills the screen: three monitors, ID cards, medals, scratchpad, crumpled papers, hologram, rack, dog, coffee,
 and Het with his wife in clay. One strip along the front holds his name, six places to go, the résumé and the red button.
 SIGNATURE: The Night Shift. Break something and watch it get noticed, healed and forgotten before dawn.
-CLAIMS: 10K canary deploys; 100+ nodes, 3 clouds; 60% faster deploys at 99.9% uptime. No cloud-savings figure.
+CLAIMS: 40% faster deploys at 99.9% uptime. No cloud-savings figure.
 SYSTEM: see DESIGN.md.
